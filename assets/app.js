@@ -39,6 +39,21 @@ document.querySelectorAll('img:not(.mk):not(.svl-float)').forEach(im => {
   im.addEventListener('error', () => im.classList.add('ld'), { once: true });
 });
 
+/* ---------- titoli riga per riga ---------- */
+document.querySelectorAll('h1.rv,h2.rv,.pn h2').forEach(h => {
+  const parts = h.innerHTML.split(/<br\s*\/?>/i);
+  h.innerHTML = parts.map(p => `<span class="ln"><span>${p}</span></span>`).join('');
+  h.classList.add('split', 'rv');
+});
+
+/* ---------- barra di avanzamento ---------- */
+{
+  const pr = document.querySelector('.prog');
+  let rq = 0;
+  const up = () => { rq = 0; const m = document.documentElement.scrollHeight - innerHeight; pr && pr.style.setProperty('--sp', m > 0 ? (scrollY / m).toFixed(4) : 0) };
+  addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(up) }, { passive: true }); up();
+}
+
 /* ---------- reveal ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) }
