@@ -378,6 +378,12 @@ if (tgt) {
   const txt = tgt.textContent;
   tgt.innerHTML = `<span class="wr"><span class="base">${txt}</span><span class="film" aria-hidden="true">${txt}</span><span class="edge" aria-hidden="true"></span></span>`;
   const wr = tgt.firstChild;
+  const B = 'brightness(.74) saturate(1.08) ';
+  const CF = { 'Viola lucido': '', 'Verde acido opaco': 'hue-rotate(198deg) saturate(1.5) brightness(2.1) contrast(.95)', 'Grigio pista satinato': 'saturate(0) brightness(2.1) contrast(.92)',
+    'Rosso corsa lucido': 'hue-rotate(98deg) saturate(1.4) brightness(1.3)', 'Blu reale lucido': 'hue-rotate(-38deg) saturate(1.25) brightness(1.4)',
+    'Giallo lucido': 'hue-rotate(166deg) saturate(1.9) brightness(3) contrast(.92)', 'Bianco ghiaccio': 'saturate(0) brightness(3.3) contrast(.75)' };
+  const car0 = document.getElementById('car0'), car1 = document.getElementById('car1');
+  const carX = v => { if (car1) car1.style.clipPath = car1.style.webkitClipPath = `inset(0 ${(100 - v).toFixed(2)}% 0 0)` };
   const baseEl = wr.querySelector('.base'), filmEl = wr.querySelector('.film'), edgeEl = wr.querySelector('.edge');
   const setX = v => { filmEl.style.clipPath = filmEl.style.webkitClipPath = `inset(-12% ${(100 - v).toFixed(2)}% -12% 0)`; edgeEl.style.left = v.toFixed(2) + '%' };
   const fitW = () => {
@@ -396,13 +402,15 @@ if (tgt) {
   const sweep = () => {
     const [n, c] = cols[k % cols.length]; k++;
     filmEl.style.backgroundImage = grad(c, n);
+    if (car1) { car1.style.filter = B + (CF[n] || ''); car1.style.opacity = 1; carX(0) }
     const t0 = performance.now(), D = calm ? 1 : 1500;
     const step = now => {
       const t = Math.min(1, (now - t0) / D), e = ease(t);
-      setX(e * 100);
+      setX(e * 100); carX(e * 100);
       edgeEl.style.opacity = (t < .08 ? t / .08 : t > .9 ? (1 - t) / .1 : 1).toFixed(2);
       if (t < 1) return requestAnimationFrame(step);
       baseEl.style.backgroundImage = grad(c, n);
+      if (car0) { car0.style.filter = B + (CF[n] || ''); car0.style.opacity = 1 } carX(0); if (car1) car1.style.opacity = 0;
       setX(0); edgeEl.style.opacity = 0;
       baseEl.style.transform = 'translateZ(0)'; void baseEl.offsetWidth; baseEl.style.transform = '';
       setTimeout(sweep, 2600);
