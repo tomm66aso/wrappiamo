@@ -14,7 +14,7 @@ section{padding:clamp(96px,12vw,176px) 0}
 .alt{background:var(--bg2)}
 .lead{color:#b9b4ae;font-size:clamp(18px,1.45vw,20px);line-height:1.6;max-width:54ch;text-wrap:pretty}
 .red{color:var(--red2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;letter-spacing:-.005em;white-space:nowrap;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--red);cursor:pointer;transition:background .25s,border-color .25s,transform .25s var(--ease);font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;letter-spacing:-.005em;white-space:nowrap;background:var(--red);color:var(--onr,#fff);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--red);cursor:pointer;transition:background .25s,border-color .25s,transform .25s var(--ease);font-family:inherit}
 .btn:hover{background:var(--red2);border-color:var(--red2)}
 .btn.ghost{background:transparent;border-color:#ffffff4d}.btn.ghost:hover{border-color:#fff;background:#ffffff0d}
 .btn.white{background:#fff;color:#111;border-color:#fff}.btn.white:hover{background:#e9e6e2;border-color:#e9e6e2}
@@ -218,3 +218,13 @@ footer{overflow:hidden;padding-bottom:40px}
 .steps b,.steps p{transition:color .5s}
 .js .steps li:not(.on) b{color:#8d8983}.js .steps li:not(.on) p{color:#6d6964}
 @media(max-width:900px){.steps li::after{background:linear-gradient(180deg,var(--red2) calc(var(--f,0)*100%),var(--line) 0)!important}}
+
+.btn.ghost{color:var(--ink)}.btn.green{color:#fff}
+.btn,.prog,.mlist b,.steps li::before,.steps li::after,.pn .kick::before,.cta::before{transition-property:background,border-color,color,transform,box-shadow}
+:root{transition:none}
+.acc{position:fixed;left:16px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:59;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border-radius:999px;background:#0a0a0bd9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #ffffff1f;font:500 13px Inter,sans-serif;color:var(--ink);max-width:calc(100vw - 110px)}
+.acc[hidden]{display:none!important}
+.acc i{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px #ffffff40}
+.acc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc button{border:0;border-radius:999px;background:#ffffff1a;color:var(--ink);font:600 12px Inter,sans-serif;padding:7px 11px;cursor:pointer;flex:none}
+.menu-open .acc{display:none}

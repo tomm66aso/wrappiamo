@@ -1,7 +1,7 @@
 {
 /* Gocce d'acqua sulla foto del PPF: passando il dito o il mouse
    l'acqua si posa a gocce e scivola via, come su una pellicola idrofobica. */
-const hero = document.querySelector('.phero');
+const hero = document.querySelector('.phero.wet') || document.querySelector('.phero');
 const cv = document.getElementById('rain');
 if (hero && cv && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const ctx = cv.getContext('2d');
@@ -74,5 +74,29 @@ if (hero && cv && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   requestAnimationFrame(tick);
   // qualche goccia subito, per far capire l'effetto
   setTimeout(() => { for (let i = 0; i < 24; i++) add(Math.random() * W, Math.random() * H * .75, 2.4 + Math.random() ** 2 * 9) }, 900);
+}
+}
+
+/* ---------- PPF al microscopio ---------- */
+{
+const sec = document.getElementById('micro');
+if (sec) {
+  const lys = [...sec.querySelectorAll('.ly')], lis = [...sec.querySelectorAll('.layers li')];
+  const order = { 3: 0, 2: 1, 1: 2, 0: 3 }; // posizione dal basso
+  let rq = 0;
+  const run = () => {
+    rq = 0;
+    const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+    const p = Math.max(0, Math.min(1, -r.top / span));
+    const ex = Math.min(1, p / .55);              // apertura degli strati
+    const e = ex < .5 ? 2 * ex * ex : 1 - (-2 * ex + 2) ** 2 / 2;
+    const gap = 6 + e * (innerWidth < 900 ? 46 : 78);
+    lys.forEach(l => { const i = +l.dataset.i; l.style.setProperty('--z', (order[i] * gap).toFixed(1)) });
+    const act = p < .12 ? -1 : Math.min(3, Math.floor((p - .12) / .2));
+    lis.forEach((li, k) => { li.classList.toggle('on', k <= act); li.classList.toggle('cur', k === Math.max(0, act)) });
+    lys.forEach(l => l.classList.toggle('on', +l.dataset.i === act));
+  };
+  addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(run) }, { passive: true });
+  addEventListener('resize', run); run();
 }
 }

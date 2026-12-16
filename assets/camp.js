@@ -121,6 +121,7 @@ fams.addEventListener('click', e => { const b = e.target.closest('button'); if (
 grid.addEventListener('click', e => {
   const b = e.target.closest('.cs'); if (!b) return;
   pick(grid._list.find(x => x[0] === b.dataset.n));
+  const sw = st.sel; if (window.wSetAccent && st.m !== 'ppf') window.wSetAccent(sw[3], sw[0]);
   if (matchMedia('(max-width: 900px)').matches) {
     const p = $('#preview').getBoundingClientRect();
     if (p.top < 60 || p.bottom > innerHeight) $('#preview').scrollIntoView({ behavior: 'smooth', block: 'start' });

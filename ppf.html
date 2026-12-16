@@ -19,9 +19,45 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script>{const r=document.documentElement;r.classList.add('js');let p=false;const home=/(\/|index\.html)$/.test(location.pathname);try{p=sessionStorage.getItem('wp')==='1'||(home&&!sessionStorage.getItem('wv'))}catch(_){p=home}if(matchMedia('(prefers-reduced-motion: reduce)').matches)p=false;if(p)r.classList.add('peeling')}</script>
-<link rel="stylesheet" href="assets/style.css?v=73afdd56">
+<script>{const r=document.documentElement;r.classList.add('js');let p=false;const home=/(\/|index\.html)$/.test(location.pathname);try{p=sessionStorage.getItem('wp')==='1'||(home&&!sessionStorage.getItem('wv'))}catch(_){p=home}if(matchMedia('(prefers-reduced-motion: reduce)').matches)p=false;if(p)r.classList.add('peeling');try{const a=JSON.parse(localStorage.getItem('wacc')||'null');if(a){r.style.setProperty('--red',a.c);r.style.setProperty('--red2',a.c2);r.style.setProperty('--onr',a.t)}}catch(_){}}</script>
+<link rel="stylesheet" href="assets/style.css?v=257d6dc3">
 <style>.hb{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}@media(max-width:600px){.hb .btn{flex:1 1 100%}}
+.micro{height:320vh;position:relative;padding:0;background:var(--bg)}
+.mstick{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center;width:100%}
+.mtxt h2{margin-bottom:18px}
+.mtxt .lead{margin-bottom:28px}
+.layers{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.layers li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);opacity:.35;transition:opacity .5s}
+.layers li.on{opacity:1}
+.layers li i{width:14px;height:14px;border-radius:3px;margin-top:5px;box-shadow:inset 0 0 0 1px #ffffff40}
+.layers b{display:block;font-family:Archivo,sans-serif;font-stretch:118%;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.layers p{color:var(--mute);font-size:15px;margin-top:4px}
+.mscene{position:relative;height:min(72svh,620px);perspective:1400px;display:grid;place-items:center}
+.mstack{position:relative;width:min(72%,340px);aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(-40deg)}
+.ly{position:absolute;inset:0;border-radius:10px;transform-style:preserve-3d;transform:translateZ(calc(var(--z) * 1px));transition:box-shadow .5s}
+.ly::after{content:"";position:absolute;inset:0;border-radius:inherit;transform:translateZ(calc(var(--t) * -1px));background:inherit;filter:brightness(.55)}
+.ly.on{box-shadow:0 0 0 1.5px #ffffffcc}
+.l1{--t:3;background:linear-gradient(135deg,#ffffff55,#ffffff12 45%,#ffffff40);box-shadow:inset 0 0 0 1px #ffffff66;backdrop-filter:blur(1px)}
+.l2{--t:12;background:linear-gradient(135deg,#a9d4ff40,#9fc7f01f 50%,#cfe6ff38);box-shadow:inset 0 0 0 1px #bfe0ff70}
+.l3{--t:4;background:radial-gradient(#ffffff38 1px,transparent 1.6px) 0 0/9px 9px,linear-gradient(135deg,#f3e7c233,#f3e7c214);box-shadow:inset 0 0 0 1px #f3e7c255}
+.l4{--t:10;background:linear-gradient(135deg,color-mix(in srgb,var(--red) 70%,#fff) 0,var(--red) 40%,#3a0308 100%)}
+.l4{background:linear-gradient(135deg,#e04a57 0,var(--red) 40%,#3a0308 100%)}
+.mtag{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font:600 13px Inter,sans-serif;color:var(--mute);white-space:nowrap}
+.mtag b{color:var(--ink)}
+@media(max-width:900px){
+  .micro{height:300vh}
+  .mgrid{grid-template-columns:1fr;gap:8px}
+  .mscene{height:38svh;order:-1}
+  .mstack{width:min(54vw,230px)}
+  .mtxt h2{font-size:30px;margin-bottom:8px}
+  .mtxt .lead{display:none}
+  .layers li{padding:9px 0}.layers b{font-size:16px}.layers p{font-size:13.5px}
+  .layers li:not(.on){display:none}.layers li.cur{display:grid}
+  .layers li.on:not(.cur){display:none}
+}
+
+
 #rain{position:absolute;inset:0;z-index:1;pointer-events:none}
 .phero.wet{touch-action:pan-y}
 .drip{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font:500 14px Inter,sans-serif;color:#d9d4cd}
@@ -47,25 +83,42 @@
 <div class="prog" aria-hidden="true"></div>
 <div id="peel" aria-hidden="true"><div class="film"></div><div class="shdw"><div class="shd"></div></div><div class="flap"></div><div class="curl"></div><img class="mk" src="img/logo.png" alt=""></div>
 <header class="top over"><div class="wrap">
-  <a class="brand" href="index.html?v=22ae71" aria-label="Wrappiamo, home"><img src="img/mark.png" alt="">WRAPPIAMO</a>
-  <nav aria-label="Principale"><a href="car-wrapping.html?v=22ae71">Car wrapping</a><a href="ppf.html?v=22ae71" aria-current=page>PPF</a><a href="nautica.html?v=22ae71">Nautica</a><a href="interni.html?v=22ae71">Interni e arredo</a><a href="campionario.html?v=22ae71">Campionario</a><a href="lavori.html?v=22ae71">Lavori</a></nav>
-  <a class="btn" href="preventivo.html?v=22ae71">Preventivo</a>
+  <a class="brand" href="index.html?v=22cb60" aria-label="Wrappiamo, home"><img src="img/mark.png" alt="">WRAPPIAMO</a>
+  <nav aria-label="Principale"><a href="car-wrapping.html?v=22cb60">Car wrapping</a><a href="ppf.html?v=22cb60" aria-current=page>PPF</a><a href="nautica.html?v=22cb60">Nautica</a><a href="interni.html?v=22cb60">Interni e arredo</a><a href="campionario.html?v=22cb60">Campionario</a><a href="lavori.html?v=22cb60">Lavori</a></nav>
+  <a class="btn" href="preventivo.html?v=22cb60">Preventivo</a>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </div></header>
-<div class="menu" id="menu" aria-hidden="true"><nav class="mlist" aria-label="Menu"><a href="index.html?v=22ae71"><b>Home</b><small>Pagina iniziale</small></a><a href="car-wrapping.html?v=22ae71"><b>Car wrapping</b><small>Cambio colore e dettagli</small></a><a href="ppf.html?v=22ae71" aria-current=page><b>PPF</b><small>Protezione trasparente</small></a><a href="nautica.html?v=22ae71"><b>Nautica</b><small>Yacht e scafi</small></a><a href="interni.html?v=22ae71"><b>Interni e arredo</b><small>Cucine, mobili, superfici</small></a><a href="campionario.html?v=22ae71"><b>Campionario</b><small>Colori e finiture da provare</small></a><a href="lavori.html?v=22ae71"><b>Lavori</b><small>Galleria dei progetti</small></a></nav><div class="mfoot"><a class="btn ghost" href="tel:+393475941511">Chiama</a><a class="btn green" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>WhatsApp</a><a class="btn full" href="preventivo.html?v=22ae71">Richiedi un preventivo <span class="ar" aria-hidden="true">→</span></a><a class="ig" href="https://www.instagram.com/wrappiamo/" target="_blank" rel="noopener">Instagram @wrappiamo</a></div></div>
+<div class="menu" id="menu" aria-hidden="true"><nav class="mlist" aria-label="Menu"><a href="index.html?v=22cb60"><b>Home</b><small>Pagina iniziale</small></a><a href="car-wrapping.html?v=22cb60"><b>Car wrapping</b><small>Cambio colore e dettagli</small></a><a href="ppf.html?v=22cb60" aria-current=page><b>PPF</b><small>Protezione trasparente</small></a><a href="nautica.html?v=22cb60"><b>Nautica</b><small>Yacht e scafi</small></a><a href="interni.html?v=22cb60"><b>Interni e arredo</b><small>Cucine, mobili, superfici</small></a><a href="campionario.html?v=22cb60"><b>Campionario</b><small>Colori e finiture da provare</small></a><a href="lavori.html?v=22cb60"><b>Lavori</b><small>Galleria dei progetti</small></a></nav><div class="mfoot"><a class="btn ghost" href="tel:+393475941511">Chiama</a><a class="btn green" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>WhatsApp</a><a class="btn full" href="preventivo.html?v=22cb60">Richiedi un preventivo <span class="ar" aria-hidden="true">→</span></a><a class="ig" href="https://www.instagram.com/wrappiamo/" target="_blank" rel="noopener">Instagram @wrappiamo</a></div></div>
 <main>
 <section class="phero wet"><img src="img/m2-door.jpg" alt="" style="object-position:30% 50%"><canvas id="rain" aria-hidden="true"></canvas><div class="wrap">
-  <div class="crumb rv"><a href="index.html?v=22ae71">Home</a><span>/</span><span>PPF</span></div>
+  <div class="crumb rv"><a href="index.html?v=22cb60">Home</a><span>/</span><span>PPF</span></div>
   <h1 class="rv d1">La protezione<br>che non si vede.</h1>
   <p class="lead rv d2">Il Paint Protection Film è una pellicola trasparente in poliuretano che si posa sulla superficie e prende al posto suo graffi leggeri, sassolini e agenti esterni.</p>
   <p class="drip rv d2">Passa il dito sulla foto: l'acqua scivola via.</p>
-  <div class="hb rv d3"><a class="btn" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>Scrivici su WhatsApp</a><a class="btn ghost" href="preventivo.html?v=22ae71#ppf">Preventivo in 1 minuto <span class="ar" aria-hidden="true">→</span></a></div>
+  <div class="hb rv d3"><a class="btn" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>Scrivici su WhatsApp</a><a class="btn ghost" href="preventivo.html?v=22cb60#ppf">Preventivo in 1 minuto <span class="ar" aria-hidden="true">→</span></a></div>
 </div></section>
 
 <section><div class="wrap">
   <div class="head"><h2 class="rv">Perché il PPF</h2></div>
   <div class="feat"><div class="rv"><b>Invisibile</b><p>Trasparente, segue le linee della carrozzeria e lascia vedere la vernice originale.</p></div><div class="rv d1"><b>Lucido o opaco</b><p>Lucido per esaltare la brillantezza, opaco per trasformare una vernice lucida in satinata.</p></div><div class="rv d2"><b>Rimovibile</b><p>Si toglie quando serve e sotto la superficie è com'era il giorno della posa.</p></div><div class="rv"><b>Contro i sassolini</b><p>Prende gli urti leggeri sul frontale, la zona che soffre di più in autostrada.</p></div><div class="rv d1"><b>Non solo auto</b><p>Lo posiamo su scafi di yacht e su superfici di pregio come il marmo.</p></div><div class="rv d2"><b>Su misura</b><p>Si sceglie quanta superficie coprire in base a come usi l'auto.</p></div></div>
 </div></section>
+
+<section class="micro" id="micro" aria-label="Il PPF al microscopio"><div class="mstick"><div class="wrap mgrid">
+  <div class="mtxt">
+    <h2 class="rv">Il PPF<br>al microscopio.</h2>
+    <p class="lead rv d1">Scorri: la pellicola si apre nei suoi strati. Tutto insieme misura circa due decimi di millimetro.</p>
+    <ol class="layers">
+      <li data-i="0"><i style="background:#ffffff55"></i><div><b>Strato superiore</b><p>Il velo esterno che dà lucido od opaco. Nelle pellicole di fascia alta i graffi leggeri si richiudono con il calore.</p></div></li>
+      <li data-i="1"><i style="background:#a9d4ff66"></i><div><b>Poliuretano</b><p>Il cuore della pellicola: elastico e trasparente, assorbe sassolini e urti al posto della vernice.</p></div></li>
+      <li data-i="2"><i style="background:#f3e7c266"></i><div><b>Adesivo</b><p>Tiene la pellicola ben ferma, ma si stacca senza lasciare segni quando va rimossa.</p></div></li>
+      <li data-i="3"><i style="background:var(--red)"></i><div><b>La tua vernice</b><p>Resta sotto, intatta, esattamente com'era il giorno della posa.</p></div></li>
+    </ol>
+  </div>
+  <div class="mscene" aria-hidden="true">
+    <div class="mstack"><div class="ly l4" data-i="3"></div><div class="ly l3" data-i="2"></div><div class="ly l2" data-i="1"></div><div class="ly l1" data-i="0"></div></div>
+    <p class="mtag">Spessore totale: <b>≈ 0,2 mm</b></p>
+  </div>
+</div></div></section>
 
 <section class="alt"><div class="wrap">
   <div class="head"><h2 class="rv">Quanto proteggere</h2><p class="lead rv d1">In rosso le zone coperte. Ti aiutiamo a scegliere in base a chilometri, uso e valore dell'auto.</p></div>
@@ -81,7 +134,7 @@
   <div>
     <h2 class="rv">Anche sul marmo.</h2>
     <p class="lead rv d1">Il PPF protegge piani in marmo e pietra da macchie e graffi della vita di tutti i giorni. In questo tavolo la metà destra è protetta: più brillante e al riparo da aloni e segni.</p>
-    <a class="btn ghost rv d2" href="interni.html?v=22ae71">Interni e arredo <span class="ar" aria-hidden="true">→</span></a>
+    <a class="btn ghost rv d2" href="interni.html?v=22cb60">Interni e arredo <span class="ar" aria-hidden="true">→</span></a>
   </div>
 </div></section>
 
@@ -98,20 +151,20 @@
 </div></section>
 <section class="cta"><div class="fold"></div><div class="wrap">
   <div class="rv"><h2>Proteggi la tua auto.</h2><p>Dicci modello e utilizzo: ti consigliamo il livello di protezione giusto.</p></div>
-  <div class="cb rv d1"><a class="btn white" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>Scrivici su WhatsApp</a><a class="btn ghost light" href="tel:+393475941511">Chiama 347 594 1511</a><a class="tl" href="preventivo.html?v=22ae71#ppf">Oppure compila il preventivo <span class="ar" aria-hidden="true">→</span></a></div>
+  <div class="cb rv d1"><a class="btn white" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>Scrivici su WhatsApp</a><a class="btn ghost light" href="tel:+393475941511">Chiama 347 594 1511</a><a class="tl" href="preventivo.html?v=22cb60#ppf">Oppure compila il preventivo <span class="ar" aria-hidden="true">→</span></a></div>
 </div></section>
 </main>
 <a class="wfab" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg><span>Scrivici su WhatsApp</span></a>
 <footer><div class="wrap">
   <div class="fgrid">
     <div><img src="img/logo.png" alt="Wrappiamo"><p>Wrapping, PPF e rivestimenti su misura per auto, imbarcazioni e arredi.</p></div>
-    <div><b>Servizi</b><a href="car-wrapping.html?v=22ae71">Car wrapping</a><a href="ppf.html?v=22ae71">PPF</a><a href="nautica.html?v=22ae71">Nautica</a><a href="interni.html?v=22ae71">Interni e arredo</a></div>
-    <div><b>Studio</b><a href="campionario.html?v=22ae71">Campionario</a><a href="lavori.html?v=22ae71">Lavori</a><a href="preventivo.html?v=22ae71">Preventivo</a><a href="index.html?v=22ae71#metodo">Come lavoriamo</a></div>
+    <div><b>Servizi</b><a href="car-wrapping.html?v=22cb60">Car wrapping</a><a href="ppf.html?v=22cb60">PPF</a><a href="nautica.html?v=22cb60">Nautica</a><a href="interni.html?v=22cb60">Interni e arredo</a></div>
+    <div><b>Studio</b><a href="campionario.html?v=22cb60">Campionario</a><a href="lavori.html?v=22cb60">Lavori</a><a href="preventivo.html?v=22cb60">Preventivo</a><a href="index.html?v=22cb60#metodo">Come lavoriamo</a></div>
     <div><b>Contatti</b><a href="tel:+393475941511">+39 347 594 1511</a><a href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/wrappiamo/" target="_blank" rel="noopener">Instagram @wrappiamo</a><span>Su appuntamento</span></div>
   </div>
   <div class="fnote"><span>© 2026 Wrappiamo</span><span>Wrapping · PPF · Nautica · Arredo</span></div>
 </div><div class="giant" aria-hidden="true">WRAPPIAMO</div></footer>
-<script src="assets/app.js?v=7d4164b5"></script>
-<script src="assets/ppf.js?v=9e07bd6e"></script>
+<script src="assets/app.js?v=be2b8b38"></script>
+<script src="assets/ppf.js?v=2ffd7e07"></script>
 </body>
 </html>

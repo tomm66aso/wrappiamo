@@ -4,6 +4,29 @@ const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hx = (c, w, p) => '#' + [1, 3, 5].map(i => Math.round(parseInt(c.substr(i, 2), 16) * (1 - p / 100) + parseInt(w.substr(i, 2), 16) * p / 100).toString(16).padStart(2, '0')).join('');
+const lum = c => { const v = [1, 3, 5].map(i => { const x = parseInt(c.substr(i, 2), 16) / 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4 }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2] };
+const AC = getComputedStyle(root).getPropertyValue('--red').trim() || '#be0e1f';
+const ACD = /^#[0-9a-f]{6}$/i.test(AC) ? hx(AC, '#000000', 45) : '#6d0710';
+/* il sito prende il colore del campione scelto */
+const chip = document.createElement('div'); chip.className = 'acc'; chip.hidden = true;
+chip.innerHTML = '<i></i><span></span><button type="button">Ripristina</button>';
+document.body.appendChild(chip);
+const showChip = a => { chip.hidden = !a; if (a) { chip.querySelector('i').style.background = a.c; chip.querySelector('span').textContent = 'Il sito è ' + a.n.toLowerCase() } };
+window.wSetAccent = (c, n) => {
+  if (!/^#[0-9a-f]{6}$/i.test(c)) return;
+  let b = c; const L = lum(b);
+  if (L < .03) b = hx(b, '#ffffff', 38); else if (L < .07) b = hx(b, '#ffffff', 22);
+  const acc = { c: b, c2: hx(b, '#ffffff', 14), t: lum(b) > .45 ? '#111111' : '#ffffff', n };
+  try { localStorage.setItem('wacc', JSON.stringify(acc)) } catch (_) {}
+  root.style.setProperty('--red', acc.c); root.style.setProperty('--red2', acc.c2); root.style.setProperty('--onr', acc.t);
+  showChip(acc);
+};
+chip.querySelector('button').addEventListener('click', () => {
+  try { localStorage.removeItem('wacc') } catch (_) {}
+  ['--red', '--red2', '--onr'].forEach(v => root.style.removeProperty(v)); showChip(null);
+});
+try { const s = JSON.parse(localStorage.getItem('wacc') || 'null'); if (s) showChip(s) } catch (_) {}
 const ss = {
   get(k) { try { return sessionStorage.getItem(k) } catch (_) { return null } },
   set(k, v) { try { sessionStorage.setItem(k, v) } catch (_) {} }
@@ -87,7 +110,7 @@ const draw = d => {
   fl = half(half(half(half(fl, p => p[0]), p => W - p[0]), p => p[1]), p => H - p[1]);
   const pf = d / S * 100;
   film.style.clipPath = css(keep);
-  film.style.background = `linear-gradient(135deg,#6d0710 ${pf}%,#be0e1f ${pf + 6}%)`;
+  film.style.background = `linear-gradient(135deg,${ACD} ${pf}%,${AC} ${pf + 6}%)`;
   flap.style.clipPath = css(fl);
   shd.style.clipPath = css(fl.map(p => [p[0] + 14, p[1] + 14]));
   const band = 26, cu = half(half(R, p => p[0] + p[1] - d), p => d + band - p[0] - p[1]);
@@ -308,6 +331,7 @@ if (tr) {
     const i = cards.indexOf(k);
     if (i !== cur()) { center(i); return }
     k.classList.toggle('flip');
+    if (window.wSetAccent) { const c = k.style.getPropertyValue('--c').trim(), n = (k.querySelector('.lab b') || {}).textContent || ''; window.wSetAccent(c, n) }
   });
   tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); center(cur() + 1) } if (e.key === 'ArrowLeft') { e.preventDefault(); center(cur() - 1) } });
   // trascinamento col mouse (computer)
