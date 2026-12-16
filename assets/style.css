@@ -145,3 +145,4 @@ footer{padding:72px 0 40px;font-size:15px;color:var(--mute);border-top:1px solid
   body{padding-bottom:76px}
   .menu-open .mbar{display:none}
 }
+.menu a.ig{font-family:Inter,sans-serif;font-size:16px;font-weight:500;color:var(--mute);text-align:center;margin-top:8px}
