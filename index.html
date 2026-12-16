@@ -3,291 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wrappiamo</title>
-<meta name="claude:search" content="Sito web di uno studio di car wrapping e pellicole protettive: wrapping auto, PPF trasparente, rivestimento di yacht e di arredi. Fondo nero, accento rosso del marchio, foto reali dei lavori, galleria scorrevole, confronto prima e dopo di una cucina e modulo per chiedere un preventivo via WhatsApp.">
+<title>Wrappiamo — Wrapping e PPF</title>
+<meta name="claude:search" content="Sito di uno studio di car wrapping: wrapping auto, pellicola protettiva PPF, nautica e rivestimento di arredi. Fondo nero e rosso del marchio, un'apertura con una pellicola che si stacca dall'angolo, foto reali dei lavori, elenco dei servizi con anteprima al passaggio del mouse, confronto prima e dopo e preventivo via WhatsApp.">
+<meta name="description" content="Wrappiamo: car wrapping, PPF, rivestimenti per nautica e arredo.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0b0b0c;--bg2:#141416;--ink:#f3f1ee;--mute:#a19d98;--line:#2a2a2d;--red:#be0e1f;--red2:#d9192c;--w:1240px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-stretch:118%;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0}
-h2{font-size:clamp(32px,4.6vw,52px)}
-p{margin:0}a{color:inherit}img{display:block;max-width:100%}
-.wrap{max-width:var(--w);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:2px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--red);cursor:pointer;transition:background .2s}
-.btn:hover{background:var(--red2)}.btn.ghost{background:transparent;border-color:#ffffff40}.btn.ghost:hover{border-color:#fff}
-:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.lead{color:var(--mute);font-size:18px;max-width:60ch}
-section{padding:clamp(72px,10vw,128px) 0}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+<script>{const r=document.documentElement;r.classList.add('js');let p=false;const home=/(\/|index\.html)$/.test(location.pathname);try{p=sessionStorage.getItem('wp')==='1'||(home&&!sessionStorage.getItem('wv'))}catch(_){p=home}if(matchMedia('(prefers-reduced-motion: reduce)').matches)p=false;if(p)r.classList.add('peeling')}</script>
+<link rel="stylesheet" href="assets/style.css">
+<style>.hb{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%;transform:scale(1.12);animation:settle 2.6s var(--ease) .4s forwards}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#0a0a0b 2%,#0a0a0b99 30%,#0a0a0b00 58%),linear-gradient(180deg,#0a0a0bb3 0,#0a0a0b00 22%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(46px,8.6vw,132px);line-height:.95}
+.hero .side{display:grid;gap:26px;justify-items:start}
+.hero .side p{color:#dcd8d3;font-size:18px;max-width:40ch}
+.scroll-hint{position:absolute;z-index:2;left:50%;bottom:18px;width:1px;height:46px;background:linear-gradient(#fff0,#fff);animation:hint 2s ease-in-out infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.scroll-hint{display:none}}
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:26px 0;background:var(--bg)}
+.mq div{display:flex;gap:56px;width:max-content;animation:mq 38s linear infinite;font-stretch:125%;font-weight:500;font-size:clamp(26px,3.4vw,44px);color:#5c5955}
+.mq span{display:flex;align-items:center;gap:56px;white-space:nowrap}
+.mq span::after{content:"";width:12px;height:12px;background:var(--red);transform:rotate(45deg)}
+.mq i{font-style:normal;color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.svl{border-top:1px solid var(--line)}
+.svl a{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 56px;gap:32px;align-items:center;padding:clamp(26px,3.4vw,44px) 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .45s var(--ease)}
+.svl h3{font-size:clamp(30px,4.6vw,64px);transition:color .3s,transform .45s var(--ease)}
+.svl p{color:var(--mute)}
+.svl .go{width:56px;height:56px;border-radius:50%;border:1px solid #ffffff38;display:grid;place-items:center;font-size:20px;transition:background .3s,border-color .3s,transform .45s var(--ease)}
+.svl a:hover h3{color:var(--red2);transform:translateX(12px)}
+.svl a:hover .go{background:var(--red);border-color:var(--red);transform:rotate(-45deg)}
+.svl .th{display:none}
+.svl-float{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/5;object-fit:cover;pointer-events:none;z-index:30;opacity:0;scale:.85;transition:opacity .35s,scale .45s var(--ease)}
+.svl-float.on{opacity:1;scale:1}
+@media(max-width:1020px){.svl a{grid-template-columns:88px minmax(0,1fr) 46px;gap:18px}.svl .th{display:block;width:88px;aspect-ratio:1;object-fit:cover}.svl p{display:none}.svl .go{width:46px;height:46px}.svl-float{display:none}}
+.mos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(110px,12vw,170px);gap:14px}
+.mos a{position:relative;overflow:hidden;background:#000;display:block}
+.mos img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.mos a:hover img{transform:scale(1.06)}
+.mos span{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(0deg,#000000cc,#0000);font-size:15px}
+.mos span b{display:block;font-weight:600}
+.m1{grid-column:span 5;grid-row:span 4}.m2{grid-column:span 4;grid-row:span 2}.m3{grid-column:span 3;grid-row:span 3}.m4{grid-column:span 4;grid-row:span 2}.m5{grid-column:span 3;grid-row:span 1}
+@media(max-width:860px){.mos{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.m1{grid-column:span 2;grid-row:span 3}.m2,.m3,.m4,.m5{grid-column:span 1;grid-row:span 2}.m5{grid-column:span 1;grid-row:span 2}}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.duo .cmp{aspect-ratio:1206/1650;max-height:84svh;width:100%;max-width:calc(84svh * 1206 / 1650);margin-inline:auto}
+.duo .lead{margin:24px 0 30px}
+@media(max-width:860px){.duo{grid-template-columns:1fr}}
+.ppfh{position:relative;overflow:hidden}
+.ppfh .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.ppfh figure{margin:0;position:relative}
+.ppfh figure img{width:100%;aspect-ratio:1206/1025;object-fit:cover}
+.ppfh .tg{position:absolute;top:16px;padding:7px 13px;background:#000000b3;font-size:13px}
+.ppfh .lead{margin:24px 0 30px}
+@media(max-width:860px){.ppfh .grid{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));counter-reset:s;padding:0;margin:0}
+.steps li{list-style:none;padding:0 24px 0 0;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--red2);font-weight:600;margin-bottom:24px;background:var(--bg2);position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;top:23px;left:46px;right:0;height:1px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-stretch:120%;font-size:20px;font-weight:600;margin-bottom:8px}
+.steps p{color:var(--mute);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:30px}.steps li{padding:0 0 0 68px}.steps li::before{position:absolute;left:0;top:-8px;margin:0}.steps li::after{top:46px;bottom:-38px;left:23px;right:auto;width:1px;height:auto}}
 </style>
 </head>
 <body>
-
-<style>
-.nav{position:sticky;top:0;z-index:20;background:#0b0b0cd9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
-.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-stretch:125%;font-weight:500;letter-spacing:.32em;font-size:15px}
-.brand img{width:30px;height:auto}
-.nav nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
-.nav nav a{text-decoration:none;color:var(--mute);transition:color .2s}.nav nav a:hover{color:var(--ink)}
-.nav .btn{min-height:42px;padding:0 18px}
-@media(max-width:860px){.nav nav{display:none}.nav .btn{margin-left:auto}}
-</style>
-<header class="nav"><div class="wrap">
-  <a class="brand" href="#top" aria-label="Wrappiamo, inizio pagina"><img src="img/mark.png" alt="">WRAPPIAMO</a>
-  <nav aria-label="Sezioni"><a href="#servizi">Servizi</a><a href="#lavori">Lavori</a><a href="#ppf">PPF</a><a href="#metodo">Metodo</a><a href="#contatti">Contatti</a></nav>
-  <a class="btn" href="#contatti">Preventivo</a>
+<div id="peel" aria-hidden="true"><div class="film"></div><div class="flap"></div><img class="mk" src="img/mark.png" alt=""></div>
+<header class="top over"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Wrappiamo, home"><img src="img/mark.png" alt="">WRAPPIAMO</a>
+  <nav aria-label="Principale"><a href="car-wrapping.html">Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a><a href="lavori.html">Lavori</a></nav>
+  <a class="btn" href="preventivo.html">Preventivo</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </div></header>
+<div class="menu" id="menu" aria-hidden="true"><a href="index.html" aria-current=page>Home</a><a href="car-wrapping.html">Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a><a href="lavori.html">Lavori</a><a class="btn" href="preventivo.html">Richiedi un preventivo</a></div>
+<main>
 
-<style>
-.hero{padding:0;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:calc(100svh - 72px);padding-block:48px}
-.hero h1{font-size:clamp(40px,6.2vw,84px);line-height:1}
-.hero h1 em{font-style:normal;color:var(--red2)}
-.hero .lead{margin:26px 0 34px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero figure{margin:0;position:relative;height:min(78svh,760px);overflow:hidden}
-.hero figure img{width:100%;height:100%;object-fit:cover;object-position:40% 50%;animation:kb 18s ease-out both}
-.hero figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0c 0,#0b0b0c00 22%)}
-.hero figcaption{position:absolute;right:16px;bottom:14px;font-size:13px;color:#ffffffc0;z-index:1}
-.tags{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-.tags span::before{content:"";display:inline-block;width:6px;height:6px;background:var(--red);margin-right:9px;vertical-align:2px}
-@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:36px 56px}.hero figure{height:48svh;order:-1;margin:0 calc(-1*clamp(18px,4vw,40px))}.hero figure::after{background:linear-gradient(0deg,#0b0b0c 0,#0b0b0c00 30%)}}
-</style>
-<section class="hero" id="top"><div class="wrap">
-  <div>
-    <h1>Pellicole posate <em>a regola d'arte.</em></h1>
-    <p class="lead">Wrapping, protezione PPF e rivestimenti su misura per auto, imbarcazioni e arredi. Cambi colore, proteggi la vernice o rinnovi una superficie, senza toccare l'originale.</p>
-    <div class="cta"><a class="btn" href="#contatti">Richiedi un preventivo</a><a class="btn ghost" href="#lavori">Guarda i lavori</a></div>
-    <div class="tags"><span>Car wrapping</span><span>PPF</span><span>Nautica</span><span>Interni e arredo</span></div>
-  </div>
-  <figure><img src="img/range.jpg" alt="Range Rover rivestita in grigio opaco, parcheggiata in garage accanto a una Porsche argento"><figcaption>Range Rover, grigio opaco</figcaption></figure>
-</div></section>
+<section class="hero"><img src="img/m2-viola.jpg" alt="BMW M2 viola lucido in un salone"><div class="wrap">
+  <h1 class="rv">Cambia colore.<br><span class="red">Proteggi tutto.</span></h1>
+  <div class="side rv d2"><p>Wrapping, PPF e rivestimenti su misura per auto, imbarcazioni e arredi. Posati a mano, bordo dopo bordo.</p><div class="hb" style="margin:0"><a class="btn" href="preventivo.html">Richiedi un preventivo <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="lavori.html">Lavori</a></div></div>
+</div><div class="scroll-hint" aria-hidden="true"></div></section>
 
-<style>
-#servizi{background:var(--bg2)}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px;margin-bottom:48px}
-.head .lead{max-width:46ch}
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.svc article{position:relative;aspect-ratio:3/4.4;overflow:hidden;background:#000;display:flex;flex-direction:column;justify-content:end;padding:22px}
-.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.svc article:hover img{transform:scale(1.05)}
-.svc article::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#000000e6 0,#00000080 42%,#0000 70%)}
-.svc h3,.svc p{position:relative;z-index:2}
-.svc h3{font-size:24px;margin-bottom:8px}
-.svc p{font-size:15px;color:#d8d4cf;line-height:1.5}
-@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.svc{grid-template-columns:1fr}.svc article{aspect-ratio:4/4.6}}
-</style>
+<div class="mq" aria-hidden="true"><div><span><i>Lucido</i></span><span>Satinato</span><span><i>Opaco</i></span><span>PPF trasparente</span><span><i>Dechroming</i></span><span>Nautica</span><span><i>Arredo</i></span><span>Cambio colore</span><span><i>Lucido</i></span><span>Satinato</span><span><i>Opaco</i></span><span>PPF trasparente</span><span><i>Dechroming</i></span><span>Nautica</span><span><i>Arredo</i></span><span>Cambio colore</span></div></div>
+
 <section id="servizi"><div class="wrap">
-  <div class="head"><h2>Quattro mestieri,<br>una sola mano.</h2><p class="lead">Ogni lavoro parte dalla superficie: la puliamo, la smontiamo dove serve e scegliamo la pellicola adatta a come verrà usata.</p></div>
-  <div class="svc" id="svc"></div>
+  <div class="head"><h2 class="rv">Cosa facciamo</h2><p class="lead rv d1">Quattro mestieri con lo stesso metodo: superficie preparata, pellicola giusta per l'uso, posa pulita fino all'ultimo bordo.</p></div>
+  <div class="svl"><a href="car-wrapping.html" data-img="img/rs3.jpg" class="rv"><img class="th" src="img/rs3.jpg" alt="" loading="lazy"><h3>Car wrapping</h3><p>Cambio colore totale o parziale, dettagli e dechroming.</p><span class="go" aria-hidden="true">→</span></a><a href="ppf.html" data-img="img/m2-door.jpg" class="rv"><img class="th" src="img/m2-door.jpg" alt="" loading="lazy"><h3>PPF</h3><p>La pellicola trasparente che protegge la vernice.</p><span class="go" aria-hidden="true">→</span></a><a href="nautica.html" data-img="img/yacht.jpg" class="rv"><img class="th" src="img/yacht.jpg" alt="" loading="lazy"><h3>Nautica</h3><p>Fiancate, scafi e dettagli di bordo.</p><span class="go" aria-hidden="true">→</span></a><a href="interni.html" data-img="img/cucina-dopo.jpg" class="rv"><img class="th" src="img/cucina-dopo.jpg" alt="" loading="lazy"><h3>Interni e arredo</h3><p>Cucine, mobili e superfici rinnovati senza sostituirli.</p><span class="go" aria-hidden="true">→</span></a></div>
+</div><img class="svl-float" alt="" aria-hidden="true"></section>
+
+<section class="alt"><div class="wrap">
+  <div class="head"><h2 class="rv">Lavori recenti</h2><a class="btn ghost rv d1" href="lavori.html">Tutta la galleria <span class="ar" aria-hidden="true">→</span></a></div>
+  <div class="mos"><a class="m1 mask" href="lavori.html"><img src="img/m2-viola.jpg" alt="BMW M2, Viola lucido" loading="lazy" style="object-position:50% 55%"><span><b>BMW M2</b>Viola lucido</span></a><a class="m2 mask" href="lavori.html"><img src="img/i8.jpg" alt="BMW i8, Nero satinato" loading="lazy" style="object-position:50% 55%"><span><b>BMW i8</b>Nero satinato</span></a><a class="m3 mask" href="lavori.html"><img src="img/ferrari-ppf.jpg" alt="Ferrari, PPF a umido" loading="lazy" style="object-position:50% 45%"><span><b>Ferrari</b>PPF a umido</span></a><a class="m4 mask" href="lavori.html"><img src="img/rs3.jpg" alt="Audi RS3, Verde opaco" loading="lazy" style="object-position:50% 45%"><span><b>Audi RS3</b>Verde opaco</span></a><a class="m5 mask" href="lavori.html"><img src="img/range.jpg" alt="Range Rover, Grigio opaco" loading="lazy" style="object-position:40% 50%"><span><b>Range Rover</b>Grigio opaco</span></a></div>
 </div></section>
 
-<style>
-.gal-top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px;flex-wrap:wrap}
-.arrows{display:flex;gap:10px}
-.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff40;background:none;color:var(--ink);font-size:20px;cursor:pointer;transition:border-color .2s,background .2s}
-.arrows button:hover{border-color:#fff;background:#ffffff10}
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(clamp(18px,4vw,40px),calc((100vw - var(--w))/2 + 40px));scroll-padding:0 max(clamp(18px,4vw,40px),calc((100vw - var(--w))/2 + 40px))}
-.rail::-webkit-scrollbar{display:none}
-.rail figure{flex:0 0 clamp(260px,30vw,400px);margin:0;scroll-snap-align:start}
-.rail img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#111}
-.rail figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:12px;font-size:15px}
-.rail figcaption span{color:var(--mute)}
-</style>
-<section id="lavori">
-  <div class="wrap gal-top"><h2>Lavori recenti</h2><div class="arrows"><button type="button" id="prev" aria-label="Lavoro precedente">←</button><button type="button" id="next" aria-label="Lavoro successivo">→</button></div></div>
-  <div class="rail" id="rail" tabindex="0" aria-label="Galleria lavori"></div>
-</section>
-
-<style>
-#cucina{background:var(--bg2)}
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:center}
-.split .lead{margin:22px 0 28px}
-.pts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.pts li{padding-left:22px;position:relative}.pts li::before{content:"";position:absolute;left:0;top:.65em;width:10px;height:2px;background:var(--red2)}
-.cmp{position:relative;aspect-ratio:1206/1650;width:100%;max-width:calc(80svh * 1206 / 1650);margin-inline:auto;overflow:hidden;user-select:none;--p:50%}
-.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cmp .top{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
-.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
-.cmp .bar::after{content:"↔";position:absolute;top:50%;left:50%;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:18px}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.cmp .lb{position:absolute;bottom:14px;padding:6px 12px;background:#000000b0;font-size:13px;pointer-events:none}
-.cmp .l{left:14px}.cmp .r{right:14px}
-@media(max-width:860px){.split{grid-template-columns:1fr}}
-</style>
-<section id="cucina"><div class="wrap split">
+<section class="ppfh"><div class="wrap grid">
+  <figure class="mask"><img src="img/marmo.jpg" alt="Tavolo in marmo nero: a sinistra senza PPF, a destra con PPF lucido" loading="lazy"><span class="tg" style="left:16px">Senza PPF</span><span class="tg" style="right:16px">Con PPF lucido</span></figure>
   <div>
-    <h2>Una cucina nuova, senza cambiarla.</h2>
-    <p class="lead">Le pellicole architettoniche rivestono ante, cassetti e piani mantenendo i mobili che hai già. Meno costi e meno tempo rispetto alla sostituzione, e nessuna polvere di cantiere.</p>
-    <ul class="pts"><li>Ante e frontali in colori pieni, opachi o lucidi</li><li>Si posa in casa, sul posto</li><li>Adatto a cucine, armadi, porte, tavoli e banconi</li></ul>
-  </div>
-  <div class="cmp" id="cmp">
-    <img src="img/cucina-dopo.jpg" alt="La cucina dopo il rivestimento: ante rosse e grigio chiaro">
-    <img class="top" src="img/cucina-prima.jpg" alt="La cucina prima: ante gialle e bordeaux, pensili aperti">
-    <span class="lb l">Prima</span><span class="lb r">Dopo</span>
-    <div class="bar"></div>
-    <input type="range" min="0" max="100" value="50" id="cmpr" aria-label="Sposta per confrontare prima e dopo">
+    <h2 class="rv">La protezione che non si vede.</h2>
+    <p class="lead rv d1">Il PPF è una pellicola trasparente che prende graffi leggeri, sassolini e agenti esterni al posto della superficie. Su auto, scafi e persino sul marmo.</p>
+    <a class="btn rv d2" href="ppf.html">Scopri il PPF <span class="ar" aria-hidden="true">→</span></a>
   </div>
 </div></section>
 
-<style>
-.ppf{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto;gap:16px}
-.ppf figure{margin:0;position:relative;overflow:hidden;background:#000}
-.ppf img{width:100%;height:100%;object-fit:cover}
-.ppf .big{grid-row:span 2}
-.ppf figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(0deg,#000000d0,#0000);font-size:15px}
-.ppf .tag{position:absolute;top:14px;padding:6px 12px;background:#000000b0;font-size:13px}
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:56px;border-top:1px solid var(--line)}
-.why div{padding:26px 28px 0 0}
-.why b{display:block;font-stretch:118%;font-size:20px;font-weight:600;margin-bottom:8px}
-.why p{color:var(--mute);font-size:15.5px}
-@media(max-width:860px){.ppf{grid-template-columns:1fr}.ppf .big{grid-row:auto}.why{grid-template-columns:1fr}.why div{padding-right:0}}
-</style>
-<section id="ppf"><div class="wrap">
-  <div class="head"><h2>PPF: la protezione<br>che non si vede.</h2><p class="lead">Il Paint Protection Film è una pellicola trasparente in poliuretano che assorbe graffi leggeri, sassolini e agenti esterni al posto della superficie. Lucido o opaco, su auto, scafi e superfici di pregio.</p></div>
-  <div class="ppf">
-    <figure class="big"><img src="img/marmo.jpg" alt="Tavolo in marmo nero: metà con PPF lucido, metà senza"><span class="tag" style="left:14px">Senza PPF</span><span class="tag" style="right:14px">Con PPF lucido</span><figcaption>Anche il marmo: la metà destra è protetta e più brillante.</figcaption></figure>
-    <figure><img src="img/yacht.jpg" alt="Fiancata di uno yacht bianco ormeggiato, rivestita in PPF lucido"><figcaption>Fiancata yacht, PPF lucido</figcaption></figure>
-    <figure><img src="img/ferrari-ppf.jpg" alt="Posa di PPF a umido sul cofano posteriore di una Ferrari nera" style="aspect-ratio:16/10;object-position:50% 45%"><figcaption>Posa a umido su Ferrari</figcaption></figure>
+<section class="alt"><div class="wrap duo">
+  <div>
+    <h2 class="rv">Una cucina nuova, senza cambiarla.</h2>
+    <p class="lead rv d1">Trascina il cursore: stessi mobili, stessa casa. Le pellicole per arredo rivestono ante e frontali in poche giornate, senza polvere di cantiere.</p>
+    <a class="btn ghost rv d2" href="interni.html">Interni e arredo <span class="ar" aria-hidden="true">→</span></a>
   </div>
-  <div class="why">
-    <div><b>Invisibile</b><p>Trasparente, segue le linee della carrozzeria e lascia vedere la vernice originale.</p></div>
-    <div><b>Rimovibile</b><p>Quando serve si toglie e la superficie sotto torna com'era il giorno della posa.</p></div>
-    <div><b>Su misura</b><p>Solo frontale, zone esposte o vettura completa: si sceglie in base all'uso.</p></div>
+  <div class="cmp rv d1">
+    <img src="img/cucina-dopo.jpg" alt="Cucina dopo: ante rosse e grigio chiaro">
+    <img class="top-img" src="img/cucina-prima.jpg" alt="Cucina prima: ante gialle e bordeaux">
+    <span class="lb l">Prima</span><span class="lb r">Dopo</span><div class="bar"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Sposta per confrontare prima e dopo">
   </div>
 </div></section>
 
-<style>
-#metodo{background:var(--bg2)}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s;position:relative}
-.steps li{list-style:none;padding:0 22px 0 0;position:relative}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--red2);color:var(--ink);font-weight:600;margin-bottom:22px;background:var(--bg2);position:relative;z-index:1}
-.steps li::after{content:"";position:absolute;top:21px;left:42px;right:0;height:1px;background:var(--line)}
-.steps li:last-child::after{display:none}
-.steps b{display:block;font-stretch:118%;font-size:19px;font-weight:600;margin-bottom:8px}
-.steps p{color:var(--mute);font-size:15px}
-@media(max-width:900px){.steps{grid-template-columns:1fr;gap:28px}.steps li{padding:0 0 0 64px}.steps li::before{position:absolute;left:0;top:-6px;margin:0}.steps li::after{top:42px;bottom:-34px;left:21px;right:auto;width:1px;height:auto}}
-</style>
 <section id="metodo"><div class="wrap">
-  <div class="head"><h2>Come lavoriamo</h2><p class="lead">Un percorso chiaro, dalla prima foto alla consegna.</p></div>
-  <ol class="steps" style="padding:0;margin:0">
-    <li><b>Sopralluogo</b><p>Guardiamo il veicolo o la superficie e ascoltiamo cosa vuoi ottenere.</p></li>
-    <li><b>Scelta della pellicola</b><p>Colore, finitura e spessore, con campioni dal vivo.</p></li>
-    <li><b>Preparazione</b><p>Lavaggio, decontaminazione e smontaggio delle parti dove serve.</p></li>
-    <li><b>Posa</b><p>Bordi rifiniti e risvoltati, tagli puliti, nessuna bolla.</p></li>
-    <li><b>Consegna</b><p>Controllo finale insieme e indicazioni per la manutenzione.</p></li>
+  <div class="head"><h2 class="rv">Come lavoriamo</h2><p class="lead rv d1">Un percorso chiaro, dalla prima foto alla consegna.</p></div>
+  <ol class="steps">
+    <li class="rv"><b>Sopralluogo</b><p>Guardiamo il veicolo o la superficie e capiamo cosa vuoi ottenere.</p></li>
+    <li class="rv d1"><b>Scelta</b><p>Colore, finitura e tipo di pellicola, sui campioni dal vivo.</p></li>
+    <li class="rv d2"><b>Preparazione</b><p>Lavaggio, decontaminazione e smontaggio delle parti dove serve.</p></li>
+    <li class="rv d3"><b>Posa</b><p>Bordi risvoltati, tagli puliti, nessuna bolla.</p></li>
+    <li class="rv d3"><b>Consegna</b><p>Controllo finale insieme e consigli per la manutenzione.</p></li>
   </ol>
 </div></section>
-
-<style>
-#contatti{background:var(--red);color:#fff}
-.ct{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,88px)}
-#contatti .lead{color:#ffffffd9;margin:22px 0 36px}
-.info{display:grid;gap:18px;font-size:17px}
-.info div{border-top:1px solid #ffffff40;padding-top:14px}
-.info small{display:block;color:#ffffffb0;font-size:13px;margin-bottom:2px}
-.info a{text-decoration:none}
-.note{margin-top:22px;font-size:13px;color:#ffffffb0}
-form{background:var(--bg);color:var(--ink);padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
-label.full{grid-column:1/-1}
-input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:2px;padding:12px 14px;min-height:48px;width:100%}
-textarea{min-height:110px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#fff}
-form .btn{grid-column:1/-1;justify-content:center}
-#out{grid-column:1/-1;display:none;gap:12px;border-top:1px solid var(--line);padding-top:16px}
-#out.on{display:grid}
-#out pre{margin:0;white-space:pre-wrap;font:14px/1.5 Archivo,sans-serif;background:var(--bg2);padding:14px;color:var(--mute)}
-#out .row{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:860px){.ct{grid-template-columns:1fr}}
-@media(max-width:520px){form{grid-template-columns:1fr}}
-</style>
-<section id="contatti"><div class="wrap ct">
-  <div>
-    <h2>Parliamo del tuo progetto.</h2>
-    <p class="lead">Mandaci qualche foto e due righe su cosa vorresti fare: ti rispondiamo con una proposta e un preventivo.</p>
-    <div class="info">
-      <div><small>Telefono e WhatsApp</small><a href="tel:+393330000000">+39 333 000 0000</a></div>
-      <div><small>Email</small><a href="mailto:info@wrappiamo.it">info@wrappiamo.it</a></div>
-      <div><small>Instagram</small>@wrappiamo</div>
-      <div><small>Orari</small>Lunedì–sabato, su appuntamento</div>
-    </div>
-    <p class="note">Recapiti di esempio, da sostituire con quelli reali dello studio.</p>
-  </div>
-  <form id="f" novalidate>
-    <label>Nome<input id="n" name="n" autocomplete="name" required></label>
-    <label>Telefono<input id="t" name="t" type="tel" autocomplete="tel"></label>
-    <label>Servizio<select id="s"><option>Car wrapping</option><option>PPF</option><option>Nautica</option><option>Interni e arredo</option><option>Altro</option></select></label>
-    <label>Veicolo o superficie<input id="v" placeholder="Es. BMW M2, cucina, tender"></label>
-    <label class="full">Messaggio<textarea id="m" placeholder="Colore, finitura, tempi…"></textarea></label>
-    <button class="btn" type="submit">Prepara la richiesta</button>
-    <div id="out" aria-live="polite">
-      <pre id="txt"></pre>
-      <div class="row"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Apri in WhatsApp</a><button class="btn ghost" type="button" id="cp">Copia testo</button></div>
-    </div>
-  </form>
+<section class="cta"><div class="fold"></div><div class="wrap">
+  <div class="rv"><h2>Hai in mente un progetto?</h2><p>Mandaci due foto e un'idea: ti rispondiamo con una proposta e un preventivo su misura.</p></div>
+  <a class="btn white rv d1" href="preventivo.html">Richiedi un preventivo <span class="ar" aria-hidden="true">→</span></a>
 </div></section>
-
-<style>
-footer{padding:56px 0 40px;font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
-footer img{width:150px;opacity:.9}
-footer nav{display:flex;flex-wrap:wrap;gap:22px}
-footer a{text-decoration:none}footer a:hover{color:var(--ink)}
-</style>
+</main>
 <footer><div class="wrap">
-  <img src="img/logo.png" alt="Wrappiamo">
-  <nav aria-label="Piè di pagina"><a href="#servizi">Servizi</a><a href="#lavori">Lavori</a><a href="#ppf">PPF</a><a href="#metodo">Metodo</a><a href="#contatti">Contatti</a></nav>
-  <span>© 2026 Wrappiamo</span>
+  <div class="fgrid">
+    <div><img src="img/logo.png" alt="Wrappiamo"><p>Wrapping, PPF e rivestimenti su misura per auto, imbarcazioni e arredi.</p></div>
+    <div><b>Servizi</b><a href="car-wrapping.html">Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a></div>
+    <div><b>Studio</b><a href="lavori.html">Lavori</a><a href="preventivo.html">Preventivo</a><a href="index.html#metodo">Come lavoriamo</a></div>
+    <div><b>Contatti</b><a href="https://wa.me/393330000000">+39 333 000 0000</a><a href="mailto:info@wrappiamo.it">info@wrappiamo.it</a><a href="https://instagram.com/wrappiamo">@wrappiamo</a><span>Su appuntamento</span></div>
+  </div>
+  <div class="fnote"><span>© 2026 Wrappiamo</span><span>Recapiti di esempio, da sostituire con quelli dello studio.</span></div>
 </div></footer>
-
-<script>
-{
-const svc=[
- ['rs3.jpg','Car wrapping','Cambio colore totale o parziale: lucido, satinato, opaco. Tetti, specchi, dechroming.','50% 40%'],
- ['m2-door.jpg','PPF','Pellicola trasparente contro graffi e sassolini, lucida o opaca.','30% 50%'],
- ['yacht.jpg','Nautica','Protezione e rivestimento di scafi, fiancate e dettagli di bordo.','35% 50%'],
- ['cucina-dopo.jpg','Interni e arredo','Cucine, mobili, banconi e superfici di pregio rinnovati con pellicola.','50% 50%']
-];
-document.getElementById('svc').innerHTML=svc.map(([i,h,p,o])=>`<article><img src="img/${i}" alt="" loading="lazy" style="object-position:${o}"><h3>${h}</h3><p>${p}</p></article>`).join('');
-
-const gal=[
- ['m2-viola.jpg','BMW M2','Viola lucido','58% 50%'],
- ['rs3.jpg','Audi RS3','Verde opaco, in posa','50% 50%'],
- ['i8.jpg','BMW i8','Nero satinato','40% 50%'],
- ['range.jpg','Range Rover','Grigio opaco','35% 50%'],
- ['ferrari-ppf.jpg','Ferrari','PPF a umido','50% 50%'],
- ['m2-door.jpg','BMW M2','PPF lucido','30% 50%']
-];
-const rail=document.getElementById('rail');
-rail.innerHTML=gal.map(([i,a,b,o])=>`<figure><img src="img/${i}" alt="${a}, ${b}" loading="lazy" style="object-position:${o}"><figcaption>${a}<span>${b}</span></figcaption></figure>`).join('');
-const step=d=>{const f=rail.querySelector('figure');rail.scrollBy({left:d*(f.offsetWidth+16),behavior:'smooth'})};
-document.getElementById('prev').onclick=()=>step(-1);
-document.getElementById('next').onclick=()=>step(1);
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
-
-const cmp=document.getElementById('cmp');
-document.getElementById('cmpr').addEventListener('input',e=>cmp.style.setProperty('--p',e.target.value+'%'));
-
-const WA='393330000000';
-const $=id=>document.getElementById(id);
-$('f').addEventListener('submit',e=>{
-  e.preventDefault();
-  if(!$('n').value.trim()){$('n').focus();return}
-  const t=`Ciao Wrappiamo, sono ${$('n').value.trim()}.\nServizio: ${$('s').value}\nVeicolo/superficie: ${$('v').value.trim()||'-'}\nTelefono: ${$('t').value.trim()||'-'}\n\n${$('m').value.trim()}`;
-  $('txt').textContent=t;
-  $('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-  $('out').classList.add('on');
-});
-$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('txt').textContent);$('cp').textContent='Copiato'}catch(_){$('cp').textContent='Copia non riuscita'}});
-}
-</script>
+<script src="assets/app.js"></script>
 </body>
 </html>

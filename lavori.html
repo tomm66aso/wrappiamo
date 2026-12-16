@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lavori — Wrappiamo</title>
+<meta name="claude:search" content="Galleria dei lavori di uno studio di wrapping: foto reali di auto rivestite, posa di PPF, yacht, cucina e marmo, con filtri per categoria (auto, PPF, nautica, interni) e apertura delle foto a tutto schermo con frecce. Fondo nero e rosso.">
+<meta name="description" content="Wrappiamo: car wrapping, PPF, rivestimenti per nautica e arredo.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&display=swap" rel="stylesheet">
+<script>{const r=document.documentElement;r.classList.add('js');let p=false;const home=/(\/|index\.html)$/.test(location.pathname);try{p=sessionStorage.getItem('wp')==='1'||(home&&!sessionStorage.getItem('wv'))}catch(_){p=home}if(matchMedia('(prefers-reduced-motion: reduce)').matches)p=false;if(p)r.classList.add('peeling')}</script>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.lhead{padding:150px 0 40px}
+.lhead .lead{margin-top:22px}
+#filters{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 0}
+#filters button{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #ffffff38;background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+#filters button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+#grid{columns:3 320px;column-gap:16px;padding-bottom:40px}
+.it{display:block;width:100%;margin:0 0 16px;padding:0;border:0;background:#000;cursor:zoom-in;position:relative;overflow:hidden;break-inside:avoid;color:var(--ink);text-align:left;font:inherit}
+.it[hidden]{display:none}
+.it img{width:100%;height:auto;transition:transform 1s var(--ease)}
+.it:hover img{transform:scale(1.04)}
+.it span{position:absolute;left:0;right:0;bottom:0;padding:48px 18px 16px;background:linear-gradient(0deg,#000000d0,#0000);font-size:15px;color:#ddd}
+.it span b{display:block;color:#fff;font-weight:600}
+#lb{border:0;padding:0;background:#000000f2;width:100vw;height:100svh;max-width:none;max-height:none;margin:0;color:var(--ink)}
+#lb::backdrop{background:#000c}
+#lb[open]{display:grid;grid-template-rows:1fr auto;place-items:center}
+#lbimg{max-width:94vw;max-height:calc(100svh - 120px);object-fit:contain}
+.lbbar{display:flex;align-items:center;gap:14px;padding:16px;width:100%;justify-content:center}
+.lbbar p{flex:1;max-width:560px;text-align:center;font-size:15px}
+.lbbar button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff40;background:none;color:#fff;font-size:20px;cursor:pointer}
+#lbx{position:absolute;top:14px;right:14px}
+</style>
+</head>
+<body>
+<div id="peel" aria-hidden="true"><div class="film"></div><div class="flap"></div><img class="mk" src="img/mark.png" alt=""></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Wrappiamo, home"><img src="img/mark.png" alt="">WRAPPIAMO</a>
+  <nav aria-label="Principale"><a href="car-wrapping.html">Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a><a href="lavori.html" aria-current=page>Lavori</a></nav>
+  <a class="btn" href="preventivo.html">Preventivo</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</div></header>
+<div class="menu" id="menu" aria-hidden="true"><a href="index.html">Home</a><a href="car-wrapping.html">Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a><a href="lavori.html" aria-current=page>Lavori</a><a class="btn" href="preventivo.html">Richiedi un preventivo</a></div>
+<main>
+
+<section class="lhead"><div class="wrap">
+  <h1 class="rv">Lavori</h1>
+  <p class="lead rv d1">Una selezione di lavori dello studio. Tocca una foto per vederla a tutto schermo.</p>
+  <div id="filters" role="group" aria-label="Filtra per categoria"><button type="button" data-f="tutti">Tutti</button><button type="button" data-f="auto">Auto</button><button type="button" data-f="ppf">PPF</button><button type="button" data-f="nautica">Nautica</button><button type="button" data-f="interni">Interni</button></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div id="grid"></div></div></section>
+<dialog id="lb" aria-label="Foto a tutto schermo"><img id="lbimg" alt=""><div class="lbbar"><button type="button" id="lbprev" aria-label="Foto precedente">←</button><p id="lbcap"></p><button type="button" id="lbnext" aria-label="Foto successiva">→</button></div><button type="button" id="lbx" aria-label="Chiudi">✕</button></dialog>
+<section class="cta"><div class="fold"></div><div class="wrap">
+  <div class="rv"><h2>Hai in mente un progetto?</h2><p>Mandaci due foto e un'idea: ti rispondiamo con una proposta e un preventivo su misura.</p></div>
+  <a class="btn white rv d1" href="preventivo.html">Richiedi un preventivo <span class="ar" aria-hidden="true">→</span></a>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><img src="img/logo.png" alt="Wrappiamo"><p>Wrapping, PPF e rivestimenti su misura per auto, imbarcazioni e arredi.</p></div>
+    <div><b>Servizi</b><a href="car-wrapping.html">Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a></div>
+    <div><b>Studio</b><a href="lavori.html">Lavori</a><a href="preventivo.html">Preventivo</a><a href="index.html#metodo">Come lavoriamo</a></div>
+    <div><b>Contatti</b><a href="https://wa.me/393330000000">+39 333 000 0000</a><a href="mailto:info@wrappiamo.it">info@wrappiamo.it</a><a href="https://instagram.com/wrappiamo">@wrappiamo</a><span>Su appuntamento</span></div>
+  </div>
+  <div class="fnote"><span>© 2026 Wrappiamo</span><span>Recapiti di esempio, da sostituire con quelli dello studio.</span></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

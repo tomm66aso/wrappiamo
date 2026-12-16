@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car wrapping — Wrappiamo</title>
+<meta name="claude:search" content="Pagina del servizio di car wrapping di uno studio di pellicole: cambio colore, dettagli e dechroming. Ha una prova finitura interattiva in cui si sceglie colore e finitura (lucido, satinato, opaco) e li si vede su una sagoma d'auto, più le differenze tra finiture e domande frequenti. Fondo nero e rosso.">
+<meta name="description" content="Wrappiamo: car wrapping, PPF, rivestimenti per nautica e arredo.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&display=swap" rel="stylesheet">
+<script>{const r=document.documentElement;r.classList.add('js');let p=false;const home=/(\/|index\.html)$/.test(location.pathname);try{p=sessionStorage.getItem('wp')==='1'||(home&&!sessionStorage.getItem('wv'))}catch(_){p=home}if(matchMedia('(prefers-reduced-motion: reduce)').matches)p=false;if(p)r.classList.add('peeling')}</script>
+<link rel="stylesheet" href="assets/style.css">
+<style>.hb{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.cfg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.stage{background:radial-gradient(120% 90% at 50% 100%,#26262a 0,#121214 60%);padding:clamp(20px,4vw,48px) clamp(8px,2vw,24px);position:relative}
+.stage svg{width:100%;height:auto;display:block}
+.stage .now{position:absolute;left:20px;top:18px;font-size:14px;color:var(--mute)}
+.stage .now b{color:var(--ink);font-weight:600}
+#car #bodyfill{transition:fill .5s}
+#car .gl,#car .sa,#car .ma{transition:opacity .5s;opacity:0}
+#car[data-f=lucido] .gl{opacity:1}#car[data-f=satinato] .sa{opacity:1}#car[data-f=opaco] .ma{opacity:1}
+.ctl h3{font-size:17px;font-stretch:110%;margin:0 0 14px;color:var(--mute);font-weight:500}
+#sw{display:grid;grid-template-columns:repeat(5,44px);gap:12px;margin-bottom:34px}
+#sw button{width:44px;height:44px;border-radius:50%;background:var(--c);border:2px solid #ffffff1f;cursor:pointer;transition:transform .25s var(--ease)}
+#sw button[aria-checked=true]{outline:2px solid #fff;outline-offset:3px}
+#sw button:hover{transform:scale(1.08)}
+#fin{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+#fin button{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #ffffff38;background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+#fin button[aria-checked=true]{background:#fff;color:#111;border-color:#fff}
+.small{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.cfg{grid-template-columns:1fr}}
+.fins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fins article{background:var(--bg3);padding:28px}
+.fins .sw{height:120px;margin-bottom:22px}
+.fins h3{margin-bottom:10px}
+.fins p{color:var(--mute);font-size:15.5px}
+@media(max-width:860px){.fins{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="peel" aria-hidden="true"><div class="film"></div><div class="flap"></div><img class="mk" src="img/mark.png" alt=""></div>
+<header class="top over"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Wrappiamo, home"><img src="img/mark.png" alt="">WRAPPIAMO</a>
+  <nav aria-label="Principale"><a href="car-wrapping.html" aria-current=page>Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a><a href="lavori.html">Lavori</a></nav>
+  <a class="btn" href="preventivo.html">Preventivo</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</div></header>
+<div class="menu" id="menu" aria-hidden="true"><a href="index.html">Home</a><a href="car-wrapping.html" aria-current=page>Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a><a href="lavori.html">Lavori</a><a class="btn" href="preventivo.html">Richiedi un preventivo</a></div>
+<main>
+<section class="phero"><img src="img/rs3.jpg" alt="" style="object-position:50% 42%"><div class="wrap">
+  <div class="crumb rv"><a href="index.html">Home</a><span>/</span><span>Car wrapping</span></div>
+  <h1 class="rv d1">Un colore nuovo,<br>la vernice di sempre.</h1>
+  <p class="lead rv d2">Cambio colore totale o parziale con pellicole cast di alta qualità. La vernice originale resta sotto, protetta, e quando vuoi si torna indietro.</p>
+  <div class="hb rv d3"><a class="btn" href="preventivo.html#car">Richiedi un preventivo <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="lavori.html#car">Vedi i lavori</a></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2 class="rv">Prova la finitura</h2><p class="lead rv d1">Scegli un colore e una finitura e guarda come cambia il carattere dell'auto.</p></div>
+  <div class="cfg" id="cfg">
+    <div class="stage rv"><p class="now"><b id="cname"></b> · <span id="fname"></span></p><svg id="car" viewBox="0 0 1000 340" role="img" aria-label="Anteprima di un'auto con il colore e la finitura scelti">
+<defs>
+  <mask id="arch"><rect width="1000" height="340" fill="#fff"/><circle cx="250" cy="270" r="70" fill="#000"/><circle cx="772" cy="270" r="70" fill="#000"/></mask>
+  <clipPath id="bc"><path id="bp" d="M64 252 C60 226 74 212 112 204 L244 184 C298 140 360 112 442 106 C524 100 606 108 656 132 L748 180 C826 186 884 198 914 220 C930 232 934 248 930 262 L922 276 L64 276 Z"/></clipPath>
+  <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset=".08" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity=".06"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+  <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+  <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6470"/><stop offset=".5" stop-color="#15181c"/><stop offset="1" stop-color="#07080a"/></linearGradient>
+  <radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity=".8"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="500" cy="300" rx="470" ry="22" fill="url(#sh)"/>
+<g mask="url(#arch)">
+  <use href="#bp" id="bodyfill" fill="#5a2bb3"/>
+  <g clip-path="url(#bc)">
+    <g class="gl"><rect width="1000" height="340" fill="url(#g1)"/><path d="M180 196 L620 150 L640 168 L200 214 Z" fill="url(#g2)" opacity=".7"/><path d="M90 236 L920 236 L920 240 L90 240 Z" fill="#fff" opacity=".35"/></g>
+    <g class="sa"><rect width="1000" height="340" fill="url(#s1)"/><path d="M180 200 L620 156 L640 180 L200 222 Z" fill="url(#g2)" opacity=".22"/></g>
+    <g class="ma"><rect width="1000" height="340" fill="url(#m1)"/></g>
+    <path d="M70 252 L926 252" stroke="#000" stroke-opacity=".25" stroke-width="2"/>
+  </g>
+</g>
+<path d="M294 186 C336 152 386 132 446 128 L560 128 C602 130 632 146 658 168 L676 188 Z" fill="url(#gl)"/>
+<path d="M524 128 L532 188" stroke="#000" stroke-width="7"/>
+<path d="M478 192 L484 268 M658 190 L676 252" stroke="#000" stroke-opacity=".35" stroke-width="2" fill="none"/>
+<rect x="540" y="204" width="34" height="5" rx="2.5" fill="#000" opacity=".45"/>
+<path d="M872 206 L918 222 L914 232 L866 220 Z" fill="#e9eef2" opacity=".9"/>
+<path d="M66 214 L96 208 L98 220 L68 226 Z" fill="#c0111c"/>
+<g id="wh">
+  <circle cx="250" cy="270" r="60" fill="#0c0c0d"/><circle cx="250" cy="270" r="44" fill="#1f2023" stroke="#3a3b3f" stroke-width="3"/>
+  <rect x="224" y="236" width="18" height="30" rx="5" fill="#c0111c"/>
+  <g stroke="#55565b" stroke-width="7" stroke-linecap="round"><path d="M250 270 L250 230"/><path d="M250 270 L288 258"/><path d="M250 270 L274 302"/><path d="M250 270 L226 302"/><path d="M250 270 L212 258"/></g>
+  <circle cx="250" cy="270" r="9" fill="#888"/>
+</g>
+<use href="#wh" x="522"/>
+</svg></div>
+    <div class="ctl rv d1">
+      <h3>Colore</h3><div id="sw" role="radiogroup" aria-label="Colore"></div>
+      <h3>Finitura</h3><div id="fin" role="radiogroup" aria-label="Finitura"></div>
+      <a class="btn" href="preventivo.html#car">Chiedi questa combinazione <span class="ar" aria-hidden="true">→</span></a>
+      <p class="small">Anteprima indicativa: tinte e finiture si scelgono dal vivo sui campioni.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="head"><h2 class="rv">Tre finiture, tre caratteri</h2></div>
+  <div class="fins">
+    <article class="rv"><div class="sw" style="background:linear-gradient(180deg,#9a7be0 0,#5a2bb3 30%,#2c135c 100%)"></div><h3>Lucido</h3><p>Riflessi profondi, effetto vernice di fabbrica. Il più facile da tenere pulito.</p></article>
+    <article class="rv d1"><div class="sw" style="background:linear-gradient(180deg,#6d7073 0,#4a4d50 60%,#35373a 100%)"></div><h3>Satinato</h3><p>Una luce morbida che segue le linee della carrozzeria. Elegante, senza riflessi a specchio.</p></article>
+    <article class="rv d2"><div class="sw" style="background:#2a2b2d"></div><h3>Opaco</h3><p>Assorbe la luce e scolpisce i volumi. Va lavato con prodotti specifici per finiture opache.</p></article>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  <figure class="mask"><img src="img/i8.jpg" alt="BMW i8 rivestita in nero satinato, portiera ad ali di gabbiano aperta" loading="lazy"></figure>
+  <div>
+    <h2 class="rv">Totale o solo dove serve</h2>
+    <p class="lead rv d1">Non per forza tutta l'auto: a volte basta un dettaglio per cambiare tutto.</p>
+    <ul class="pts rv d2"><li>Cambio colore completo, con smontaggio di maniglie, fari e modanature dove serve</li><li>Tetto, specchietti, spoiler e cofano a contrasto</li><li>Dechroming: cornici e loghi cromati in nero lucido o opaco</li><li>Strisce, livree e dettagli su misura</li></ul>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="head"><h2 class="rv">Domande frequenti</h2></div>
+  <div class="faq"><details class="rv"><summary>Il wrapping rovina la vernice?</summary><p>Su una vernice originale in buono stato no: la pellicola si applica sopra e, se rimossa correttamente, la lascia com'era. Su vernici ritoccate o danneggiate valutiamo prima insieme.</p></details><details class="rv"><summary>Quanto tempo serve?</summary><p>Dipende dall'auto e dal lavoro: un dettaglio richiede poche ore, un cambio colore completo alcuni giorni. Te lo diciamo con precisione nel preventivo.</p></details><details class="rv"><summary>Come si lava un'auto wrappata?</summary><p>Lavaggio a mano o con spazzole morbide, evitando lance ad alta pressione troppo vicine ai bordi. Per le finiture opache si usano prodotti specifici. Alla consegna ti diamo le indicazioni.</p></details><details class="rv"><summary>Si può tornare al colore originale?</summary><p>Sì. La pellicola si rimuove e sotto c'è la vernice di prima.</p></details></div>
+</div></section>
+<section class="cta"><div class="fold"></div><div class="wrap">
+  <div class="rv"><h2>Hai in mente un progetto?</h2><p>Mandaci due foto e un'idea: ti rispondiamo con una proposta e un preventivo su misura.</p></div>
+  <a class="btn white rv d1" href="preventivo.html">Richiedi un preventivo <span class="ar" aria-hidden="true">→</span></a>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><img src="img/logo.png" alt="Wrappiamo"><p>Wrapping, PPF e rivestimenti su misura per auto, imbarcazioni e arredi.</p></div>
+    <div><b>Servizi</b><a href="car-wrapping.html">Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a></div>
+    <div><b>Studio</b><a href="lavori.html">Lavori</a><a href="preventivo.html">Preventivo</a><a href="index.html#metodo">Come lavoriamo</a></div>
+    <div><b>Contatti</b><a href="https://wa.me/393330000000">+39 333 000 0000</a><a href="mailto:info@wrappiamo.it">info@wrappiamo.it</a><a href="https://instagram.com/wrappiamo">@wrappiamo</a><span>Su appuntamento</span></div>
+  </div>
+  <div class="fnote"><span>© 2026 Wrappiamo</span><span>Recapiti di esempio, da sostituire con quelli dello studio.</span></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

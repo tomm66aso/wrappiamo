@@ -1,0 +1,226 @@
+{
+const WA = '393330000000'; // numero WhatsApp dello studio (sostituire)
+const root = document.documentElement;
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ss = {
+  get(k) { try { return sessionStorage.getItem(k) } catch (_) { return null } },
+  set(k, v) { try { sessionStorage.setItem(k, v) } catch (_) {} }
+};
+
+/* ---------- header ---------- */
+const top = $('.top');
+const onScroll = () => top && top.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+const burger = $('.burger');
+if (burger) burger.addEventListener('click', () => {
+  const open = root.classList.toggle('menu-open');
+  burger.setAttribute('aria-expanded', open);
+  $('.menu').setAttribute('aria-hidden', !open);
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) burger.click() });
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) }
+}), { rootMargin: '0px 0px -8% 0px' });
+$$('.rv,.mask').forEach(el => io.observe(el));
+
+/* ---------- compare sliders ---------- */
+$$('.cmp').forEach(c => {
+  const r = $('input', c);
+  r.addEventListener('input', () => c.style.setProperty('--p', r.value + '%'));
+});
+
+/* ---------- peel (pellicola) ---------- */
+const peel = $('#peel');
+const film = peel && $('.film', peel), flap = peel && $('.flap', peel), mk = peel && $('.mk', peel);
+const half = (poly, f) => {
+  const out = [];
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length], fa = f(a), fb = f(b);
+    if (fa >= 0) out.push(a);
+    if ((fa >= 0) !== (fb >= 0)) { const t = fa / (fa - fb); out.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]) }
+  }
+  return out;
+};
+const css = p => p.length < 3 ? 'polygon(0 0,0 0,0 0)' : 'polygon(' + p.map(q => q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px').join(',') + ')';
+const draw = d => {
+  const W = innerWidth, H = innerHeight, S = W + H;
+  const R = [[0, 0], [W, 0], [W, H], [0, H]];
+  const keep = half(R, p => p[0] + p[1] - d);
+  let fl = half(R, p => d - p[0] - p[1]).map(p => { const m = .78 * (d - p[0] - p[1]); return [p[0] + m, p[1] + m] });
+  fl = half(half(half(half(fl, p => p[0]), p => W - p[0]), p => p[1]), p => H - p[1]);
+  const pf = d / S * 100;
+  film.style.clipPath = css(keep);
+  film.style.background = `linear-gradient(135deg,#6d0710 ${pf}%,#be0e1f ${pf + 6}%)`;
+  flap.style.clipPath = css(fl);
+  flap.style.background = `linear-gradient(135deg,#ffffff ${pf}%,#dcd7d1 ${pf + (pf * .5)}%,#8f8983 ${Math.min(100, pf * 1.6)}%)`;
+};
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const run = (from, to, ms, done) => {
+  const t0 = performance.now();
+  const step = now => {
+    const t = Math.min(1, (now - t0) / ms), S = innerWidth + innerHeight;
+    draw(S * (from + (to - from) * ease(t)));
+    t < 1 ? requestAnimationFrame(step) : done && done();
+  };
+  requestAnimationFrame(step);
+};
+if (peel && root.classList.contains('peeling')) {
+  ss.set('wp', ''); ss.set('wv', '1');
+  draw(0);
+  setTimeout(() => { mk.style.opacity = 0 }, 260);
+  setTimeout(() => run(0, 1.02, 1450, () => root.classList.remove('peeling')), 380);
+}
+addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('covering', 'peeling') });
+if (peel && !reduce) document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+  const u = new URL(a.href, location.href);
+  if (u.origin !== location.origin || u.protocol.indexOf('http') !== 0) return;
+  if (u.pathname === location.pathname) return;
+  if (!/(\.html|\/)$/.test(u.pathname)) return;
+  e.preventDefault();
+  root.classList.remove('menu-open');
+  ss.set('wp', '1');
+  mk.style.opacity = 0;
+  root.classList.add('covering');
+  run(1.02, 0, 520, () => { location.href = a.href });
+});
+
+/* ---------- home: anteprima servizi che segue il cursore ---------- */
+const svl = $('.svl'), fl = $('.svl-float');
+if (svl && fl && matchMedia('(hover: hover) and (min-width: 1021px)').matches) {
+  let x = 0, y = 0, cx = 0, cy = 0, on = false;
+  svl.addEventListener('mousemove', e => { x = e.clientX; y = e.clientY });
+  $$('a', svl).forEach(a => a.addEventListener('mouseenter', () => { fl.src = a.dataset.img; fl.classList.add('on'); on = true }));
+  svl.addEventListener('mouseleave', () => { fl.classList.remove('on'); on = false });
+  const loop = () => { cx += (x - cx) * .14; cy += (y - cy) * .14; fl.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(loop) };
+  loop();
+}
+
+/* ---------- configuratore (car wrapping) ---------- */
+const cfg = $('#cfg');
+if (cfg) {
+  const colors = [['Nero', '#121315'], ['Grigio cemento', '#8b8e90'], ['Grigio antracite', '#3a3d41'], ['Bianco', '#e8e6e1'], ['Rosso', '#b3111b'], ['Verde acido', '#62cf3d'], ['Viola', '#5a2bb3'], ['Blu', '#1f4fbf'], ['Giallo', '#efbe2c'], ['Sabbia', '#c2ad8a']];
+  const fins = ['Lucido', 'Satinato', 'Opaco'];
+  const car = $('#car'), body = $('#bodyfill'), cn = $('#cname'), fn = $('#fname');
+  let ci = 6, fi = 0;
+  $('#sw').innerHTML = colors.map(([n, h], i) => `<button type="button" role="radio" aria-label="${n}" title="${n}" style="--c:${h}" data-i="${i}"></button>`).join('');
+  $('#fin').innerHTML = fins.map((n, i) => `<button type="button" role="radio" data-i="${i}">${n}</button>`).join('');
+  const paint = () => {
+    body.setAttribute('fill', colors[ci][1]);
+    car.dataset.f = fins[fi].toLowerCase();
+    cn.textContent = colors[ci][0]; fn.textContent = fins[fi];
+    $$('#sw button').forEach((b, i) => b.setAttribute('aria-checked', i === ci));
+    $$('#fin button').forEach((b, i) => b.setAttribute('aria-checked', i === fi));
+  };
+  $('#sw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ci = +b.dataset.i; paint() } });
+  $('#fin').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fi = +b.dataset.i; paint() } });
+  paint();
+}
+
+/* ---------- galleria + lightbox ---------- */
+const grid = $('#grid');
+if (grid) {
+  const items = [
+    ['m2-viola.jpg', 'BMW M2', 'Viola lucido', 'auto', 'tall'],
+    ['ferrari-ppf.jpg', 'Ferrari', 'Posa PPF a umido', 'ppf', 'tall'],
+    ['yacht.jpg', 'Yacht', 'Fiancata in PPF lucido', 'nautica ppf', ''],
+    ['rs3.jpg', 'Audi RS3', 'Verde opaco, in posa', 'auto', 'tall'],
+    ['cucina-dopo.jpg', 'Cucina', 'Ante rivestite rosso e grigio', 'interni', 'tall'],
+    ['i8.jpg', 'BMW i8', 'Nero satinato', 'auto', 'tall'],
+    ['marmo.jpg', 'Tavolo in marmo', 'Metà protetta con PPF lucido', 'interni ppf', ''],
+    ['range.jpg', 'Range Rover', 'Grigio opaco', 'auto', 'tall'],
+    ['m2-door.jpg', 'BMW M2', 'PPF lucido', 'ppf', 'tall'],
+    ['cucina-prima.jpg', 'Cucina', 'Prima del rivestimento', 'interni', 'tall']
+  ];
+  grid.innerHTML = items.map(([i, t, d, c], k) => `<button type="button" class="it rv" data-c="${c}" data-k="${k}"><img src="img/${i}" alt="${t}, ${d}" loading="lazy"><span><b>${t}</b>${d}</span></button>`).join('');
+  $$('.rv', grid).forEach(el => io.observe(el));
+  const fbar = $('#filters');
+  const setF = f => {
+    $$('button', fbar).forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+    $$('.it', grid).forEach(it => { it.hidden = f !== 'tutti' && !it.dataset.c.split(' ').includes(f) });
+  };
+  fbar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setF(b.dataset.f) });
+  const start = location.hash.slice(1);
+  setF($$('button', fbar).some(b => b.dataset.f === start) ? start : 'tutti');
+
+  const lb = $('#lb'), li = $('#lbimg'), lc = $('#lbcap');
+  let cur = 0;
+  const vis = () => $$('.it', grid).filter(it => !it.hidden).map(it => +it.dataset.k);
+  const show = k => { cur = k; const [i, t, d] = items[k]; li.src = 'img/' + i; li.alt = t + ', ' + d; lc.textContent = t + ' — ' + d };
+  const move = s => { const v = vis(); const p = v.indexOf(cur); show(v[(p + s + v.length) % v.length]) };
+  grid.addEventListener('click', e => { const b = e.target.closest('.it'); if (!b) return; show(+b.dataset.k); lb.showModal() });
+  $('#lbprev').addEventListener('click', () => move(-1));
+  $('#lbnext').addEventListener('click', () => move(1));
+  $('#lbx').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close() });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1) });
+}
+
+/* ---------- preventivo a passaggi ---------- */
+const wiz = $('#wiz');
+if (wiz) {
+  const svc = {
+    car: ['Car wrapping', ['Cambio colore totale', 'Tetto, specchi o dettagli', 'Dechroming', 'Non so ancora'], ['Lucido', 'Satinato', 'Opaco', 'Da decidere']],
+    ppf: ['PPF', ['Frontale', 'Zone esposte', 'Vettura completa', 'Da valutare'], ['Lucido', 'Opaco', 'Da decidere']],
+    nautica: ['Nautica', ['Protezione fiancate', 'Cambio colore', 'Dettagli e interni', 'Da valutare'], ['Lucido', 'Opaco', 'Da decidere']],
+    interni: ['Interni e arredo', ['Cucina', 'Mobili e armadi', 'Tavoli e superfici', 'Negozio o ufficio'], ['Tinta unita', 'Effetto legno', 'Effetto pietra', 'Da decidere']],
+    altro: ['Altro', ['Ne parliamo'], ['Da decidere']]
+  };
+  const st = { s: null, w: null, f: null };
+  const steps = $$('.step', wiz);
+  let n = 0;
+  const opts = (el, arr, key) => {
+    el.innerHTML = arr.map(v => `<button type="button" class="opt" aria-pressed="false" data-v="${v}">${v}</button>`).join('');
+    el.onclick = e => { const b = e.target.closest('.opt'); if (!b) return; st[key] = b.dataset.v; $$('.opt', el).forEach(o => o.setAttribute('aria-pressed', o === b)); };
+  };
+  const go = (k, f) => {
+    n = k;
+    steps.forEach((s, i) => s.hidden = i !== n);
+    $('#wbar').style.width = ((n + 1) / steps.length * 100) + '%';
+    $('#wnum').textContent = `Passo ${n + 1} di ${steps.length}`;
+    $('#wback').hidden = n === 0;
+    $('#wnext').hidden = n === steps.length - 1;
+    const h = $('h3', steps[n]); if (h && f) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }) }
+  };
+  $('#svcs').innerHTML = Object.entries(svc).map(([k, [t]]) => `<button type="button" class="opt big" aria-pressed="false" data-k="${k}">${t}</button>`).join('');
+  const pick = k => {
+    st.s = k; st.w = st.f = null;
+    $$('#svcs .opt').forEach(o => o.setAttribute('aria-pressed', o.dataset.k === k));
+    opts($('#what'), svc[k][1], 'w'); opts($('#fins'), svc[k][2], 'f');
+  };
+  $('#svcs').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) pick(b.dataset.k) });
+  if (svc[location.hash.slice(1)]) pick(location.hash.slice(1));
+  const err = $('#werr');
+  const ok = () => {
+    err.textContent = '';
+    if (n === 0 && !st.s) return err.textContent = 'Scegli un servizio per continuare.', false;
+    if (n === 1 && !$('#veh').value.trim()) return err.textContent = 'Scrivi il veicolo o la superficie.', false;
+    if (n === 3 && !$('#nm').value.trim()) return err.textContent = 'Inserisci il tuo nome.', false;
+    return true;
+  };
+  const summary = () => {
+    const t = `Ciao Wrappiamo, sono ${$('#nm').value.trim()}.\n` +
+      `Servizio: ${svc[st.s][0]}\n` +
+      `Veicolo/superficie: ${$('#veh').value.trim()}\n` +
+      `Intervento: ${st.w || '-'}\nFinitura: ${st.f || '-'}\n` +
+      `Telefono: ${$('#tel').value.trim() || '-'}\n` +
+      `Quando: ${$('#when').value}\n` +
+      ($('#note').value.trim() ? `\n${$('#note').value.trim()}` : '');
+    $('#sum').textContent = t;
+    $('#wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  };
+  $('#wnext').addEventListener('click', () => { if (!ok()) return; if (n === steps.length - 2) summary(); go(n + 1, 1) });
+  $('#wback').addEventListener('click', () => { err.textContent = ''; go(n - 1, 1) });
+  $('#cp').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#sum').textContent); $('#cp').textContent = 'Copiato' }
+    catch (_) { $('#cp').textContent = 'Copia non riuscita' }
+  });
+  go(0);
+}
+}

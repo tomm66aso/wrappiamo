@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preventivo — Wrappiamo</title>
+<meta name="claude:search" content="Pagina di richiesta preventivo di uno studio di wrapping: un modulo a passaggi con barra di avanzamento in cui si sceglie il servizio, si indica il veicolo o la superficie, il tipo di intervento e la finitura, poi i contatti; alla fine il messaggio è pronto da inviare su WhatsApp o da copiare. Fondo nero e rosso.">
+<meta name="description" content="Wrappiamo: car wrapping, PPF, rivestimenti per nautica e arredo.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&display=swap" rel="stylesheet">
+<script>{const r=document.documentElement;r.classList.add('js');let p=false;const home=/(\/|index\.html)$/.test(location.pathname);try{p=sessionStorage.getItem('wp')==='1'||(home&&!sessionStorage.getItem('wv'))}catch(_){p=home}if(matchMedia('(prefers-reduced-motion: reduce)').matches)p=false;if(p)r.classList.add('peeling')}</script>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.pv{padding:150px 0 clamp(80px,10vw,130px)}
+.pvg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(36px,6vw,96px);align-items:start}
+.pvg .lead{margin:22px 0 36px}
+.info{display:grid;gap:16px;font-size:17px}
+.info div{border-top:1px solid var(--line);padding-top:14px}
+.info small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
+.info a{text-decoration:none}
+.note{margin-top:20px;font-size:13px;color:var(--mute)}
+#wiz{background:var(--bg2);padding:clamp(22px,4vw,44px)}
+.wtop{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:12px}
+.track{height:3px;background:var(--line);margin-bottom:36px}
+#wbar{height:100%;background:var(--red2);transition:width .5s var(--ease)}
+.step h3{margin-bottom:22px;outline:none}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:56px;padding:12px 18px;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;border-radius:2px;transition:border-color .2s,background .2s}
+.opt:hover{border-color:#ffffff60}
+.opt[aria-pressed=true]{border-color:var(--red2);background:#be0e1f22}
+.opt.big{min-height:76px;font-stretch:115%;font-weight:600;font-size:18px}
+.sub{margin:26px 0 12px;color:var(--mute);font-size:15px}
+label{display:grid;gap:7px;font-size:14px;color:var(--mute);margin-bottom:16px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:12px 14px;min-height:50px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#fff}
+.wnav{display:flex;gap:12px;margin-top:30px;align-items:center;flex-wrap:wrap}
+#werr{color:#ff8a94;font-size:14px;min-height:1.4em;margin-top:14px}
+#sum{white-space:pre-wrap;font:15px/1.6 Archivo,sans-serif;background:var(--bg);padding:18px;color:#d6d2cd;margin:0 0 20px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.pvg{grid-template-columns:1fr}}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="peel" aria-hidden="true"><div class="film"></div><div class="flap"></div><img class="mk" src="img/mark.png" alt=""></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Wrappiamo, home"><img src="img/mark.png" alt="">WRAPPIAMO</a>
+  <nav aria-label="Principale"><a href="car-wrapping.html">Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a><a href="lavori.html">Lavori</a></nav>
+  <a class="btn" href="preventivo.html">Preventivo</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</div></header>
+<div class="menu" id="menu" aria-hidden="true"><a href="index.html">Home</a><a href="car-wrapping.html">Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a><a href="lavori.html">Lavori</a><a class="btn" href="preventivo.html">Richiedi un preventivo</a></div>
+<main>
+
+<section class="pv"><div class="wrap pvg">
+  <div>
+    <h1 class="rv" style="font-size:clamp(40px,6vw,80px)">Preventivo</h1>
+    <p class="lead rv d1">Pochi passaggi e il messaggio è pronto da inviare su WhatsApp. Se hai delle foto, allegale nella chat: ci aiutano a darti un prezzo preciso.</p>
+    <div class="info rv d2">
+      <div><small>Telefono e WhatsApp</small><a href="https://wa.me/393330000000">+39 333 000 0000</a></div>
+      <div><small>Email</small><a href="mailto:info@wrappiamo.it">info@wrappiamo.it</a></div>
+      <div><small>Instagram</small><a href="https://instagram.com/wrappiamo">@wrappiamo</a></div>
+      <div><small>Orari</small>Lunedì–sabato, su appuntamento</div>
+    </div>
+    <p class="note">Recapiti di esempio, da sostituire con quelli dello studio.</p>
+  </div>
+  <div id="wiz" class="rv d1">
+    <div class="wtop"><span id="wnum"></span></div>
+    <div class="track"><div id="wbar"></div></div>
+    <div class="step"><h3>Che servizio ti interessa?</h3><div class="opts" id="svcs"></div></div>
+    <div class="step" hidden><h3>Su cosa lavoriamo?</h3>
+      <label>Veicolo o superficie<input id="veh" placeholder="Es. BMW M2 2024, cucina, yacht 18 m"></label>
+      <p class="sub">Tipo di intervento</p><div class="opts" id="what"></div></div>
+    <div class="step" hidden><h3>Che finitura preferisci?</h3><div class="opts" id="fins"></div>
+      <label style="margin-top:24px">Note, colori o riferimenti<textarea id="note" placeholder="Colore che hai in mente, tempi, dettagli…"></textarea></label></div>
+    <div class="step" hidden><h3>Come ti ricontattiamo?</h3>
+      <label>Nome<input id="nm" autocomplete="name"></label>
+      <label>Telefono<input id="tel" type="tel" autocomplete="tel"></label>
+      <label>Quando vorresti farlo<select id="when"><option>Il prima possibile</option><option>Entro un mese</option><option>Nei prossimi mesi</option><option>Sto solo valutando</option></select></label></div>
+    <div class="step" hidden><h3>Ecco la tua richiesta</h3><pre id="sum"></pre>
+      <div class="row"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Invia su WhatsApp <span class="ar" aria-hidden="true">→</span></a><button class="btn ghost" type="button" id="cp">Copia testo</button></div>
+      <p class="note">Il messaggio si apre in WhatsApp: controllalo e premi invio.</p></div>
+    <p id="werr" role="alert"></p>
+    <div class="wnav"><button class="btn ghost" type="button" id="wback">Indietro</button><button class="btn" type="button" id="wnext">Continua <span class="ar" aria-hidden="true">→</span></button></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><img src="img/logo.png" alt="Wrappiamo"><p>Wrapping, PPF e rivestimenti su misura per auto, imbarcazioni e arredi.</p></div>
+    <div><b>Servizi</b><a href="car-wrapping.html">Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a></div>
+    <div><b>Studio</b><a href="lavori.html">Lavori</a><a href="preventivo.html">Preventivo</a><a href="index.html#metodo">Come lavoriamo</a></div>
+    <div><b>Contatti</b><a href="https://wa.me/393330000000">+39 333 000 0000</a><a href="mailto:info@wrappiamo.it">info@wrappiamo.it</a><a href="https://instagram.com/wrappiamo">@wrappiamo</a><span>Su appuntamento</span></div>
+  </div>
+  <div class="fnote"><span>© 2026 Wrappiamo</span><span>Recapiti di esempio, da sostituire con quelli dello studio.</span></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
