@@ -354,6 +354,8 @@ if (tgt) {
   const txt = tgt.textContent;
   tgt.innerHTML = `<span class="wr"><span class="base">${txt}</span><span class="film" aria-hidden="true">${txt}</span><span class="edge" aria-hidden="true"></span></span>`;
   const wr = tgt.firstChild;
+  const baseEl = wr.querySelector('.base'), filmEl = wr.querySelector('.film'), edgeEl = wr.querySelector('.edge');
+  const setX = v => { filmEl.style.clipPath = filmEl.style.webkitClipPath = `inset(-12% ${(100 - v).toFixed(2)}% -12% 0)`; edgeEl.style.left = v.toFixed(2) + '%' };
   const fitW = () => {
     wr.style.width = '';
     const r = document.createRange(); r.selectNodeContents(wr.querySelector('.base'));
@@ -362,22 +364,23 @@ if (tgt) {
     if (R > L) wr.style.width = Math.ceil(R - L + 2) + 'px';
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitW);
-  addEventListener('resize', fitW); fitW();
+  addEventListener('resize', fitW); fitW(); setX(0);
   const tag = document.createElement('p'); tag.className = 'swt'; tag.setAttribute('aria-hidden', 'true'); tag.innerHTML = '<i></i><span>Pellicola: bianco ghiaccio</span>';
   tgt.closest('h1').after(tag);
   let k = 0;
   const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
   const sweep = () => {
     const [n, c] = cols[k % cols.length]; k++;
-    wr.style.setProperty('--g1', grad(c, n));
+    filmEl.style.backgroundImage = grad(c, n);
     const t0 = performance.now(), D = calm ? 1 : 1500;
     const step = now => {
       const t = Math.min(1, (now - t0) / D), e = ease(t);
-      wr.style.setProperty('--x', (e * 100).toFixed(2) + '%');
-      wr.style.setProperty('--eo', (t < .08 ? t / .08 : t > .9 ? (1 - t) / .1 : 1).toFixed(2));
+      setX(e * 100);
+      edgeEl.style.opacity = (t < .08 ? t / .08 : t > .9 ? (1 - t) / .1 : 1).toFixed(2);
       if (t < 1) return requestAnimationFrame(step);
-      wr.style.setProperty('--g0', grad(c, n));
-      wr.style.setProperty('--x', '0%'); wr.style.setProperty('--eo', 0);
+      baseEl.style.backgroundImage = grad(c, n);
+      setX(0); edgeEl.style.opacity = 0;
+      baseEl.style.transform = 'translateZ(0)'; void baseEl.offsetWidth; baseEl.style.transform = '';
       setTimeout(sweep, 2600);
     };
     tag.querySelector('i').style.setProperty('--c', c);
