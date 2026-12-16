@@ -12,8 +12,35 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>{const r=document.documentElement;r.classList.add('js');let p=false;const home=/(\/|index\.html)$/.test(location.pathname);try{p=sessionStorage.getItem('wp')==='1'||(home&&!sessionStorage.getItem('wv'))}catch(_){p=home}if(matchMedia('(prefers-reduced-motion: reduce)').matches)p=false;if(p)r.classList.add('peeling')}</script>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=6a3aaf47">
 <style>.hb{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}@media(max-width:600px){.hb .btn{flex:1 1 100%}}
+.camp{overflow:hidden}
+.swr{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:40px calc(50% - 110px) 56px;perspective:1100px;cursor:grab}
+.swr::-webkit-scrollbar{display:none}
+.sw{flex:0 0 220px;scroll-snap-align:center;margin:0 -14px;transform-style:preserve-3d;will-change:transform;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.sw .in{position:relative;height:330px;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.sw.flip .in{transform:rotateY(180deg)}
+.sw .fr,.sw .bk{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 30px 60px #000a,inset 0 0 0 1px #ffffff14}
+.sw .fr{background:var(--c)}
+.sw[data-f=lucido] .fr{background:linear-gradient(165deg,color-mix(in srgb,var(--c),#fff 38%) 0,var(--c) 34%,color-mix(in srgb,var(--c),#000 45%) 100%)}
+.sw[data-f=lucido] .fr::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,#fff0 42%,#ffffff70 48%,#fff0 56%);transform:translateX(var(--sx,0%));transition:transform .2s}
+.sw[data-f=satinato] .fr{background:linear-gradient(170deg,color-mix(in srgb,var(--c),#fff 16%) 0,var(--c) 45%,color-mix(in srgb,var(--c),#000 30%) 100%)}
+.sw[data-f=satinato] .fr::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,#fff0 35%,#ffffff26 48%,#fff0 62%);transform:translateX(var(--sx,0%))}
+.sw[data-f=opaco] .fr{background:linear-gradient(180deg,color-mix(in srgb,var(--c),#fff 5%),color-mix(in srgb,var(--c),#000 14%))}
+.sw .hole{position:absolute;left:50%;top:18px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 4px #000c;z-index:2}
+.sw .lab{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:#0a0a0bd9;text-align:left;z-index:2}
+.sw .lab b{display:block;font-family:Archivo,sans-serif;font-stretch:115%;font-weight:700;font-size:16px}
+.sw .lab span{font-size:13px;color:var(--mute)}
+.sw .bk{transform:rotateY(180deg);background:var(--bg3);display:flex;flex-direction:column;justify-content:space-between;padding:22px;text-align:left}
+.sw .bk i{display:block;width:56px;height:56px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #ffffff26}
+.sw .bk b{font-family:Archivo,sans-serif;font-stretch:115%;font-size:20px;line-height:1.1;display:block;margin:14px 0 6px}
+.sw .bk p{color:var(--mute);font-size:14px}
+.sw .bk a{color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.camp .nav{display:flex;gap:10px;justify-content:center}
+.camp .nav button{width:52px;height:52px;border-radius:50%;border:1px solid #ffffff40;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.camp .nav button:hover{border-color:#fff}
+.camp .hint{text-align:center;color:var(--mute);font-size:14px;margin-top:16px}
+
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%;transform:scale(1.12);animation:settle 2.6s var(--ease) .4s forwards}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#0a0a0b 2%,#0a0a0b99 30%,#0a0a0b00 58%),linear-gradient(180deg,#0a0a0bb3 0,#0a0a0b00 22%)}
@@ -40,7 +67,23 @@
 .svl .th{display:none}
 .svl-float{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/5;object-fit:cover;pointer-events:none;z-index:30;opacity:0;scale:.85;transition:opacity .35s,scale .45s var(--ease)}
 .svl-float.on{opacity:1;scale:1}
-@media(max-width:1020px){.svl a{grid-template-columns:88px minmax(0,1fr) 46px;gap:18px}.svl .th{display:block;width:88px;aspect-ratio:1;object-fit:cover}.svl p{display:none}.svl .go{width:46px;height:46px}.svl-float{display:none}}
+@media(max-width:1020px){
+.svl-float{display:none}
+.svl{border:0;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*var(--g));padding:0 var(--g);scroll-padding:0 var(--g)}
+.svl::-webkit-scrollbar{display:none}
+.svl a{flex:0 0 min(80%,420px);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;position:relative;aspect-ratio:4/5.4;padding:24px;border:0;overflow:hidden;background:#000}
+.svl .th{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.svl a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#000000f0 0,#00000099 38%,#0000 66%)}
+.svl h3,.svl p,.svl .go{position:relative;z-index:2}
+.svl h3{font-size:34px}
+.svl p{display:block;color:#ddd8d2;font-size:16px}
+.svl .go{position:absolute;top:18px;right:18px;width:48px;height:48px;background:#0006;backdrop-filter:blur(6px);border-color:#ffffff55}
+.svl a:hover h3{transform:none;color:inherit}
+.svl-dots{display:flex;gap:8px;margin-top:22px}
+.svl-dots i{width:22px;height:3px;background:var(--line);transition:background .3s,width .3s}
+.svl-dots i.on{background:var(--red2);width:40px}
+}
+@media(min-width:1021px){.svl-dots{display:none}}
 .mos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(110px,12vw,170px);gap:14px}
 .mos a{position:relative;overflow:hidden;background:#000;display:block}
 .mos img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
@@ -83,22 +126,28 @@
 
 <section class="hero"><img src="img/m2-viola.jpg" alt="BMW M2 viola lucido in un salone"><div class="wrap">
   <h1 class="rv">Cambia colore.<br><span class="red">Proteggi tutto.</span></h1>
-  <div class="side rv d2"><p>Wrapping, PPF e rivestimenti su misura per auto, barche e arredi. Ogni bordo rifinito a mano.</p><div class="hb" style="margin:0"><a class="btn" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>Scrivici su WhatsApp</a><a class="btn ghost" href="preventivo.html">Preventivo in 1 minuto <span class="ar" aria-hidden="true">→</span></a></div></div>
+  <div class="side rv d2"><p>Wrapping, PPF e rivestimenti su misura per auto, barche e arredi. Ogni bordo rifinito a mano.</p><div class="hb" style="margin:0"><a class="btn" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>Scrivici su WhatsApp</a><a class="btn ghost" href="preventivo.html">Preventivo in 1 minuto <span class="ar" aria-hidden="true">→</span></a></div></div>
 </div><div class="scroll-hint" aria-hidden="true"></div></section>
 
 <div class="mq" aria-hidden="true"><div><span><i>Lucido</i></span><span>Satinato</span><span><i>Opaco</i></span><span>PPF trasparente</span><span><i>Dechroming</i></span><span>Nautica</span><span><i>Arredo</i></span><span>Cambio colore</span><span><i>Lucido</i></span><span>Satinato</span><span><i>Opaco</i></span><span>PPF trasparente</span><span><i>Dechroming</i></span><span>Nautica</span><span><i>Arredo</i></span><span>Cambio colore</span></div></div>
 
 <section id="servizi"><div class="wrap">
   <div class="head"><h2 class="rv">Quattro mestieri,<br>un solo standard.</h2><p class="lead rv d1">Superficie preparata, pellicola scelta per l'uso, posa pulita fino all'ultimo bordo. Che sia un'auto, uno yacht o una cucina.</p></div>
-  <div class="svl"><a href="car-wrapping.html" data-img="img/rs3.jpg" class="rv"><img class="th" src="img/rs3.jpg" alt="" loading="lazy"><h3>Car wrapping</h3><p>Cambio colore totale o parziale, dettagli e dechroming.</p><span class="go" aria-hidden="true">→</span></a><a href="ppf.html" data-img="img/m2-door.jpg" class="rv"><img class="th" src="img/m2-door.jpg" alt="" loading="lazy"><h3>PPF</h3><p>La pellicola trasparente che protegge la vernice.</p><span class="go" aria-hidden="true">→</span></a><a href="nautica.html" data-img="img/yacht.jpg" class="rv"><img class="th" src="img/yacht.jpg" alt="" loading="lazy"><h3>Nautica</h3><p>Fiancate, scafi e dettagli di bordo.</p><span class="go" aria-hidden="true">→</span></a><a href="interni.html" data-img="img/cucina-dopo.jpg" class="rv"><img class="th" src="img/cucina-dopo.jpg" alt="" loading="lazy"><h3>Interni e arredo</h3><p>Cucine, mobili e superfici rinnovati senza sostituirli.</p><span class="go" aria-hidden="true">→</span></a></div>
+  <div class="svl"><a href="car-wrapping.html" data-img="img/rs3.jpg" class="rv"><img class="th" src="img/rs3.jpg" alt="" loading="lazy"><h3>Car wrapping</h3><p>Cambio colore totale o parziale, dettagli e dechroming.</p><span class="go" aria-hidden="true">→</span></a><a href="ppf.html" data-img="img/m2-door.jpg" class="rv"><img class="th" src="img/m2-door.jpg" alt="" loading="lazy"><h3>PPF</h3><p>La pellicola trasparente che protegge la vernice.</p><span class="go" aria-hidden="true">→</span></a><a href="nautica.html" data-img="img/yacht.jpg" class="rv"><img class="th" src="img/yacht.jpg" alt="" loading="lazy"><h3>Nautica</h3><p>Fiancate, scafi e dettagli di bordo.</p><span class="go" aria-hidden="true">→</span></a><a href="interni.html" data-img="img/cucina-dopo.jpg" class="rv"><img class="th" src="img/cucina-dopo.jpg" alt="" loading="lazy"><h3>Interni e arredo</h3><p>Cucine, mobili e superfici rinnovati senza sostituirli.</p><span class="go" aria-hidden="true">→</span></a></div><div class="svl-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
 </div><img class="svl-float" alt="" aria-hidden="true"></section>
 
-<section class="alt"><div class="wrap">
+<section class="camp alt">
+  <div class="wrap head" style="margin-bottom:0"><h2 class="rv">Il campionario</h2><p class="lead rv d1">Lucido, satinato, opaco: scorri i campioni e tocca quello che ti piace per girarlo.</p></div>
+  <div class="swr" id="swr"><button type="button" class="sw" data-f="lucido" style="--c:#0e0f11" aria-label="Nero lucido, tocca per girare"><div class="in"><div class="fr"><span class="hole"></span><span class="lab"><b>Nero</b><span>Lucido</span></span></div><div class="bk"><div><i></i><b>Nero<br>lucido</b><p>Uno dei colori del campionario. Ne vedi decine dal vivo in studio.</p></div><a href="car-wrapping.html">Provalo su un'auto <span class="ar" aria-hidden="true">→</span></a></div></div></button><button type="button" class="sw" data-f="satinato" style="--c:#8b8e90" aria-label="Grigio cemento satinato, tocca per girare"><div class="in"><div class="fr"><span class="hole"></span><span class="lab"><b>Grigio cemento</b><span>Satinato</span></span></div><div class="bk"><div><i></i><b>Grigio cemento<br>satinato</b><p>Uno dei colori del campionario. Ne vedi decine dal vivo in studio.</p></div><a href="car-wrapping.html">Provalo su un'auto <span class="ar" aria-hidden="true">→</span></a></div></div></button><button type="button" class="sw" data-f="lucido" style="--c:#ecebe6" aria-label="Bianco perla lucido, tocca per girare"><div class="in"><div class="fr"><span class="hole"></span><span class="lab"><b>Bianco perla</b><span>Lucido</span></span></div><div class="bk"><div><i></i><b>Bianco perla<br>lucido</b><p>Uno dei colori del campionario. Ne vedi decine dal vivo in studio.</p></div><a href="car-wrapping.html">Provalo su un'auto <span class="ar" aria-hidden="true">→</span></a></div></div></button><button type="button" class="sw" data-f="lucido" style="--c:#b3111b" aria-label="Rosso corsa lucido, tocca per girare"><div class="in"><div class="fr"><span class="hole"></span><span class="lab"><b>Rosso corsa</b><span>Lucido</span></span></div><div class="bk"><div><i></i><b>Rosso corsa<br>lucido</b><p>Uno dei colori del campionario. Ne vedi decine dal vivo in studio.</p></div><a href="car-wrapping.html">Provalo su un'auto <span class="ar" aria-hidden="true">→</span></a></div></div></button><button type="button" class="sw" data-f="opaco" style="--c:#62cf3d" aria-label="Verde acido opaco, tocca per girare"><div class="in"><div class="fr"><span class="hole"></span><span class="lab"><b>Verde acido</b><span>Opaco</span></span></div><div class="bk"><div><i></i><b>Verde acido<br>opaco</b><p>Uno dei colori del campionario. Ne vedi decine dal vivo in studio.</p></div><a href="car-wrapping.html">Provalo su un'auto <span class="ar" aria-hidden="true">→</span></a></div></div></button><button type="button" class="sw" data-f="lucido" style="--c:#5a2bb3" aria-label="Viola lucido, tocca per girare"><div class="in"><div class="fr"><span class="hole"></span><span class="lab"><b>Viola</b><span>Lucido</span></span></div><div class="bk"><div><i></i><b>Viola<br>lucido</b><p>Uno dei colori del campionario. Ne vedi decine dal vivo in studio.</p></div><a href="car-wrapping.html">Provalo su un'auto <span class="ar" aria-hidden="true">→</span></a></div></div></button><button type="button" class="sw" data-f="satinato" style="--c:#1c2b5a" aria-label="Blu notte satinato, tocca per girare"><div class="in"><div class="fr"><span class="hole"></span><span class="lab"><b>Blu notte</b><span>Satinato</span></span></div><div class="bk"><div><i></i><b>Blu notte<br>satinato</b><p>Uno dei colori del campionario. Ne vedi decine dal vivo in studio.</p></div><a href="car-wrapping.html">Provalo su un'auto <span class="ar" aria-hidden="true">→</span></a></div></div></button><button type="button" class="sw" data-f="lucido" style="--c:#efbe2c" aria-label="Giallo lucido, tocca per girare"><div class="in"><div class="fr"><span class="hole"></span><span class="lab"><b>Giallo</b><span>Lucido</span></span></div><div class="bk"><div><i></i><b>Giallo<br>lucido</b><p>Uno dei colori del campionario. Ne vedi decine dal vivo in studio.</p></div><a href="car-wrapping.html">Provalo su un'auto <span class="ar" aria-hidden="true">→</span></a></div></div></button><button type="button" class="sw" data-f="opaco" style="--c:#c2ad8a" aria-label="Sabbia opaco, tocca per girare"><div class="in"><div class="fr"><span class="hole"></span><span class="lab"><b>Sabbia</b><span>Opaco</span></span></div><div class="bk"><div><i></i><b>Sabbia<br>opaco</b><p>Uno dei colori del campionario. Ne vedi decine dal vivo in studio.</p></div><a href="car-wrapping.html">Provalo su un'auto <span class="ar" aria-hidden="true">→</span></a></div></div></button><button type="button" class="sw" data-f="satinato" style="--c:#3a3d41" aria-label="Antracite satinato, tocca per girare"><div class="in"><div class="fr"><span class="hole"></span><span class="lab"><b>Antracite</b><span>Satinato</span></span></div><div class="bk"><div><i></i><b>Antracite<br>satinato</b><p>Uno dei colori del campionario. Ne vedi decine dal vivo in studio.</p></div><a href="car-wrapping.html">Provalo su un'auto <span class="ar" aria-hidden="true">→</span></a></div></div></button><button type="button" class="sw" data-f="opaco" style="--c:#2f4a37" aria-label="Verde bosco opaco, tocca per girare"><div class="in"><div class="fr"><span class="hole"></span><span class="lab"><b>Verde bosco</b><span>Opaco</span></span></div><div class="bk"><div><i></i><b>Verde bosco<br>opaco</b><p>Uno dei colori del campionario. Ne vedi decine dal vivo in studio.</p></div><a href="car-wrapping.html">Provalo su un'auto <span class="ar" aria-hidden="true">→</span></a></div></div></button><button type="button" class="sw" data-f="lucido" style="--c:#e0611f" aria-label="Arancio lucido, tocca per girare"><div class="in"><div class="fr"><span class="hole"></span><span class="lab"><b>Arancio</b><span>Lucido</span></span></div><div class="bk"><div><i></i><b>Arancio<br>lucido</b><p>Uno dei colori del campionario. Ne vedi decine dal vivo in studio.</p></div><a href="car-wrapping.html">Provalo su un'auto <span class="ar" aria-hidden="true">→</span></a></div></div></button><button type="button" class="sw" data-f="satinato" style="--c:#8a6a45" aria-label="Bronzo satinato, tocca per girare"><div class="in"><div class="fr"><span class="hole"></span><span class="lab"><b>Bronzo</b><span>Satinato</span></span></div><div class="bk"><div><i></i><b>Bronzo<br>satinato</b><p>Uno dei colori del campionario. Ne vedi decine dal vivo in studio.</p></div><a href="car-wrapping.html">Provalo su un'auto <span class="ar" aria-hidden="true">→</span></a></div></div></button><button type="button" class="sw" data-f="opaco" style="--c:#a7a9a8" aria-label="Grigio gesso opaco, tocca per girare"><div class="in"><div class="fr"><span class="hole"></span><span class="lab"><b>Grigio gesso</b><span>Opaco</span></span></div><div class="bk"><div><i></i><b>Grigio gesso<br>opaco</b><p>Uno dei colori del campionario. Ne vedi decine dal vivo in studio.</p></div><a href="car-wrapping.html">Provalo su un'auto <span class="ar" aria-hidden="true">→</span></a></div></div></button></div>
+  <div class="wrap"><div class="nav"><button type="button" id="swp" aria-label="Campione precedente">←</button><button type="button" id="swn" aria-label="Campione successivo">→</button></div><p class="hint">Colori indicativi: le tinte vere si scelgono sui campioni in studio.</p></div>
+</section>
+
+<section><div class="wrap">
   <div class="head"><h2 class="rv">Lavori recenti</h2><a class="btn ghost rv d1" href="lavori.html">Vedi tutti i lavori <span class="ar" aria-hidden="true">→</span></a></div>
   <div class="mos"><a class="m1 mask" href="lavori.html"><img src="img/m2-viola.jpg" alt="BMW M2, Viola lucido" loading="lazy" style="object-position:50% 55%"><span><b>BMW M2</b>Viola lucido</span></a><a class="m2 mask" href="lavori.html"><img src="img/i8.jpg" alt="BMW i8, Nero satinato" loading="lazy" style="object-position:50% 55%"><span><b>BMW i8</b>Nero satinato</span></a><a class="m3 mask" href="lavori.html"><img src="img/ferrari-ppf.jpg" alt="Ferrari, PPF a umido" loading="lazy" style="object-position:50% 45%"><span><b>Ferrari</b>PPF a umido</span></a><a class="m4 mask" href="lavori.html"><img src="img/rs3.jpg" alt="Audi RS3, Verde opaco" loading="lazy" style="object-position:50% 45%"><span><b>Audi RS3</b>Verde opaco</span></a><a class="m5 mask" href="lavori.html"><img src="img/range.jpg" alt="Range Rover, Grigio opaco" loading="lazy" style="object-position:40% 50%"><span><b>Range Rover</b>Grigio opaco</span></a></div>
 </div></section>
 
-<section class="ppfh"><div class="wrap grid">
+<section class="ppfh alt"><div class="wrap grid">
   <figure class="mask"><img src="img/marmo.jpg" alt="Tavolo in marmo nero: a sinistra senza PPF, a destra con PPF lucido" loading="lazy"><span class="tg" style="left:16px">Senza PPF</span><span class="tg" style="right:16px">Con PPF lucido</span></figure>
   <div>
     <h2 class="rv">La protezione che non si vede.</h2>
@@ -107,7 +156,7 @@
   </div>
 </div></section>
 
-<section class="alt"><div class="wrap duo">
+<section><div class="wrap duo">
   <div>
     <h2 class="rv">Una cucina nuova, senza cambiarla.</h2>
     <p class="lead rv d1">Trascina il cursore: stessi mobili, stessa casa. Le pellicole per arredo rivestono ante e frontali in poche giornate, senza polvere di cantiere.</p>
@@ -121,7 +170,7 @@
   </div>
 </div></section>
 
-<section id="metodo"><div class="wrap">
+<section id="metodo" class="alt"><div class="wrap">
   <div class="head"><h2 class="rv">Dalla prima foto<br>alla consegna.</h2><p class="lead rv d1">Cinque passaggi, nessuna sorpresa: sai sempre cosa stiamo facendo e quando è pronta.</p></div>
   <ol class="steps">
     <li class="rv"><b>Sopralluogo</b><p>Guardiamo il veicolo o la superficie e capiamo cosa vuoi ottenere.</p></li>
@@ -133,11 +182,11 @@
 </div></section>
 <section class="cta"><div class="fold"></div><div class="wrap">
   <div class="rv"><h2>Mandaci una foto. Al resto pensiamo noi.</h2><p>Scrivici su WhatsApp con modello e due foto: ti rispondiamo con una proposta e un prezzo, senza impegno.</p></div>
-  <div class="cb rv d1"><a class="btn white" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>Scrivici su WhatsApp</a><a class="btn ghost light" href="tel:+393475941511">Chiama 347 594 1511</a><a class="tl" href="preventivo.html">Oppure compila il preventivo <span class="ar" aria-hidden="true">→</span></a></div>
+  <div class="cb rv d1"><a class="btn white" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>Scrivici su WhatsApp</a><a class="btn ghost light" href="tel:+393475941511">Chiama 347 594 1511</a><a class="tl" href="preventivo.html">Oppure compila il preventivo <span class="ar" aria-hidden="true">→</span></a></div>
 </div></section>
 </main>
-<div class="mbar"><a class="btn ghost" href="tel:+393475941511">Chiama</a><a class="btn" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>WhatsApp</a></div>
-<a class="wfab" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg><span>Scrivici su WhatsApp</span></a>
+<div class="mbar"><a class="btn ghost" href="tel:+393475941511">Chiama</a><a class="btn" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>WhatsApp</a></div>
+<a class="wfab" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg><span>Scrivici su WhatsApp</span></a>
 <footer><div class="wrap">
   <div class="fgrid">
     <div><img src="img/logo.png" alt="Wrappiamo"><p>Wrapping, PPF e rivestimenti su misura per auto, imbarcazioni e arredi.</p></div>
@@ -147,6 +196,6 @@
   </div>
   <div class="fnote"><span>© 2026 Wrappiamo</span><span>Wrapping · PPF · Nautica · Arredo</span></div>
 </div></footer>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=b89f235b"></script>
 </body>
 </html>

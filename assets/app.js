@@ -224,3 +224,56 @@ if (wiz) {
   go(0);
 }
 }
+
+/* ---------- servizi (telefono): pallini ---------- */
+{
+const l = document.querySelector('.svl'), dots = document.querySelectorAll('.svl-dots i');
+if (l && dots.length) l.addEventListener('scroll', () => {
+  const a = l.querySelectorAll('a'); let best = 0, bd = 1e9;
+  a.forEach((x, i) => { const d = Math.abs(x.getBoundingClientRect().left - l.getBoundingClientRect().left); if (d < bd) { bd = d; best = i } });
+  dots.forEach((d, i) => d.classList.toggle('on', i === best));
+}, { passive: true });
+}
+
+/* ---------- campionario 3D ---------- */
+{
+const tr = document.getElementById('swr');
+if (tr) {
+  const cards = [...tr.querySelectorAll('.sw')];
+  let raf = 0;
+  const flow = () => {
+    raf = 0;
+    const r = tr.getBoundingClientRect(), c = r.left + r.width / 2;
+    cards.forEach(k => {
+      const b = k.getBoundingClientRect(), d = (b.left + b.width / 2 - c) / b.width;
+      const a = Math.max(-1, Math.min(1, d / 2.2));
+      k.style.transform = `rotateY(${(-a * 58).toFixed(1)}deg) translateZ(${(-Math.abs(a) * 160).toFixed(0)}px) scale(${(1 - Math.abs(a) * .12).toFixed(3)})`;
+      k.style.zIndex = 100 - Math.round(Math.abs(d) * 10);
+      k.style.setProperty('--sx', (d * -40).toFixed(1) + '%');
+      k.style.filter = `brightness(${(1 - Math.min(.55, Math.abs(d) * .18)).toFixed(2)})`;
+    });
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(flow) };
+  tr.addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', req);
+  const center = i => { const k = cards[Math.max(0, Math.min(cards.length - 1, i))]; tr.scrollTo({ left: k.offsetLeft - (tr.clientWidth - k.offsetWidth) / 2, behavior: 'smooth' }) };
+  const cur = () => { const r = tr.getBoundingClientRect(), c = r.left + r.width / 2; let bi = 0, bd = 1e9; cards.forEach((k, i) => { const b = k.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - c); if (d < bd) { bd = d; bi = i } }); return bi };
+  document.getElementById('swn').addEventListener('click', () => center(cur() + 1));
+  document.getElementById('swp').addEventListener('click', () => center(cur() - 1));
+  tr.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    const k = e.target.closest('.sw'); if (!k) return;
+    const i = cards.indexOf(k);
+    if (i !== cur()) { center(i); return }
+    k.classList.toggle('flip');
+  });
+  tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); center(cur() + 1) } if (e.key === 'ArrowLeft') { e.preventDefault(); center(cur() - 1) } });
+  // trascinamento col mouse (computer)
+  let down = false, sx = 0, sl = 0, moved = false;
+  tr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = tr.scrollLeft; tr.style.scrollSnapType = 'none'; tr.style.cursor = 'grabbing' });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; tr.scrollLeft = sl - dx });
+  addEventListener('pointerup', () => { if (!down) return; down = false; tr.style.cursor = ''; tr.style.scrollSnapType = ''; center(cur()) });
+  tr.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false } }, true);
+  requestAnimationFrame(() => { center(5); tr.scrollLeft = cards[5].offsetLeft - (tr.clientWidth - cards[5].offsetWidth) / 2; flow() });
+}
+}
