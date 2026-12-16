@@ -49,7 +49,8 @@ const FAM = { nero:'#111', grigio:'#7d8083', bianco:'#ecebe6', rosso:'#b3111b', 
 const FLAB = { nero:'Neri', grigio:'Grigi', bianco:'Bianchi', rosso:'Rossi', blu:'Blu', verde:'Verdi', giallo:'Gialli e arancio', viola:'Viola e rosa', marrone:'Marroni e beige', argento:'Metallo, argento e oro', trasparente:'Trasparenti' };
 
 /* ===== resa delle superfici ===== */
-const mix = (c, w, p) => `color-mix(in srgb,${c},${w} ${p}%)`;
+const mix = (c, w, p) => { w = _w(w); const h = s => s.replace('#', ''), a = h(c), b = h(w); const v = i => parseInt(a.substr(i, 2), 16) * (1 - p / 100) + parseInt(b.substr(i, 2), 16) * (p / 100); return '#' + [0, 2, 4].map(i => Math.round(v(i)).toString(16).padStart(2, '0')).join('') };
+const _w = w => w === '#fff' ? '#ffffff' : w === '#000' ? '#000000' : w === '#888' ? '#888888' : w;
 const fill = ([n, s, f, c, c2]) => {
   switch (s) {
     case 'lucido': return `linear-gradient(165deg,${mix(c,'#fff',38)} 0,${c} 34%,${mix(c,'#000',45)} 100%)`;

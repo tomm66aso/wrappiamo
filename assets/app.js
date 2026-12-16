@@ -344,11 +344,13 @@ if (pns.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 /* ---------- "Cambia colore." che viene pellicolato ---------- */
 {
 const tgt = document.querySelector('.hero h1 .ln:first-child > span');
-if (tgt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (tgt) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cols = [['Viola lucido','#7a45e6'],['Verde acido opaco','#6ad63f'],['Grigio pista satinato','#a3a6a8'],['Rosso corsa lucido','#e0253a'],['Blu reale lucido','#3b78ee'],['Giallo lucido','#f2c534'],['Bianco ghiaccio','#f2ede6']];
-  const grad = (c, n) => /opaco/.test(n) ? `linear-gradient(180deg,${c},color-mix(in srgb,${c},#000 18%))`
-    : /satinato/.test(n) ? `linear-gradient(180deg,color-mix(in srgb,${c},#fff 22%),${c} 55%,color-mix(in srgb,${c},#000 25%))`
-    : `linear-gradient(180deg,color-mix(in srgb,${c},#fff 45%) 0,${c} 42%,color-mix(in srgb,${c},#000 38%) 100%)`;
+  const mixHex = (c, w, p) => { const h = s => s.replace('#', ''), a = h(c), b = h(w); const v = i => parseInt(a.substr(i, 2), 16) * (1 - p / 100) + parseInt(b.substr(i, 2), 16) * (p / 100); return '#' + [0, 2, 4].map(i => Math.round(v(i)).toString(16).padStart(2, '0')).join('') };
+  const grad = (c, n) => /opaco/.test(n) ? `linear-gradient(180deg,${c},${mixHex(c,'#000000',18)})`
+    : /satinato/.test(n) ? `linear-gradient(180deg,${mixHex(c,'#ffffff',22)},${c} 55%,${mixHex(c,'#000000',25)})`
+    : `linear-gradient(180deg,${mixHex(c,'#ffffff',45)} 0,${c} 42%,${mixHex(c,'#000000',38)} 100%)`;
   const txt = tgt.textContent;
   tgt.innerHTML = `<span class="wr"><span class="base">${txt}</span><span class="film" aria-hidden="true">${txt}</span><span class="edge" aria-hidden="true"></span></span>`;
   const wr = tgt.firstChild;
@@ -368,7 +370,7 @@ if (tgt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const sweep = () => {
     const [n, c] = cols[k % cols.length]; k++;
     wr.style.setProperty('--g1', grad(c, n));
-    const t0 = performance.now(), D = 1500;
+    const t0 = performance.now(), D = calm ? 1 : 1500;
     const step = now => {
       const t = Math.min(1, (now - t0) / D), e = ease(t);
       wr.style.setProperty('--x', (e * 100).toFixed(2) + '%');
