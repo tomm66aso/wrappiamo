@@ -340,3 +340,40 @@ if (pns.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   addEventListener('resize', upd); upd();
 }
 }
+
+/* ---------- "Cambia colore." che viene pellicolato ---------- */
+{
+const tgt = document.querySelector('.hero h1 .ln:first-child > span');
+if (tgt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const cols = [['Viola lucido','#7a45e6'],['Verde acido opaco','#6ad63f'],['Grigio pista satinato','#a3a6a8'],['Rosso corsa lucido','#e0253a'],['Blu reale lucido','#3b78ee'],['Giallo lucido','#f2c534'],['Bianco ghiaccio','#f2ede6']];
+  const grad = (c, n) => /opaco/.test(n) ? `linear-gradient(180deg,${c},color-mix(in srgb,${c},#000 18%))`
+    : /satinato/.test(n) ? `linear-gradient(180deg,color-mix(in srgb,${c},#fff 22%),${c} 55%,color-mix(in srgb,${c},#000 25%))`
+    : `linear-gradient(180deg,color-mix(in srgb,${c},#fff 45%) 0,${c} 42%,color-mix(in srgb,${c},#000 38%) 100%)`;
+  const txt = tgt.textContent;
+  tgt.innerHTML = `<span class="wr"><span class="base">${txt}</span><span class="film" aria-hidden="true">${txt}</span><span class="edge" aria-hidden="true"></span></span>`;
+  const wr = tgt.firstChild;
+  const tag = document.createElement('p'); tag.className = 'swt'; tag.setAttribute('aria-hidden', 'true'); tag.innerHTML = '<i></i><span>Pellicola: bianco ghiaccio</span>';
+  tgt.closest('h1').after(tag);
+  let k = 0;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+  const sweep = () => {
+    const [n, c] = cols[k % cols.length]; k++;
+    wr.style.setProperty('--g1', grad(c, n));
+    const t0 = performance.now(), D = 1500;
+    const step = now => {
+      const t = Math.min(1, (now - t0) / D), e = ease(t);
+      wr.style.setProperty('--x', (e * 100).toFixed(2) + '%');
+      wr.style.setProperty('--eo', (t < .08 ? t / .08 : t > .9 ? (1 - t) / .1 : 1).toFixed(2));
+      if (t < 1) return requestAnimationFrame(step);
+      wr.style.setProperty('--g0', grad(c, n));
+      wr.style.setProperty('--x', '0%'); wr.style.setProperty('--eo', 0);
+      setTimeout(sweep, 2600);
+    };
+    tag.querySelector('i').style.setProperty('--c', c);
+    tag.querySelector('span').textContent = 'Pellicola: ' + n.toLowerCase();
+    requestAnimationFrame(step);
+  };
+  const first = document.documentElement.classList.contains('peeling') ? 3200 : 1400;
+  setTimeout(sweep, first);
+}
+}
