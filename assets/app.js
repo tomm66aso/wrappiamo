@@ -1,5 +1,5 @@
 {
-const WA = '393330000000'; // numero WhatsApp dello studio (sostituire)
+const WA = '393475941511';
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];

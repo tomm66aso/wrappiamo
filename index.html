@@ -10,10 +10,10 @@
 <link rel="icon" href="img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>{const r=document.documentElement;r.classList.add('js');let p=false;const home=/(\/|index\.html)$/.test(location.pathname);try{p=sessionStorage.getItem('wp')==='1'||(home&&!sessionStorage.getItem('wv'))}catch(_){p=home}if(matchMedia('(prefers-reduced-motion: reduce)').matches)p=false;if(p)r.classList.add('peeling')}</script>
 <link rel="stylesheet" href="assets/style.css">
-<style>.hb{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+<style>.hb{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}@media(max-width:600px){.hb .btn{flex:1 1 100%}}
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%;transform:scale(1.12);animation:settle 2.6s var(--ease) .4s forwards}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#0a0a0b 2%,#0a0a0b99 30%,#0a0a0b00 58%),linear-gradient(180deg,#0a0a0bb3 0,#0a0a0b00 22%)}
@@ -23,7 +23,7 @@
 .hero .side p{color:#dcd8d3;font-size:18px;max-width:40ch}
 .scroll-hint{position:absolute;z-index:2;left:50%;bottom:18px;width:1px;height:46px;background:linear-gradient(#fff0,#fff);animation:hint 2s ease-in-out infinite}
 @keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.scroll-hint{display:none}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.scroll-hint{display:none}.hero .hb .btn{flex:1 1 100%}}
 .mq{overflow:hidden;border-block:1px solid var(--line);padding:26px 0;background:var(--bg)}
 .mq div{display:flex;gap:56px;width:max-content;animation:mq 38s linear infinite;font-stretch:125%;font-weight:500;font-size:clamp(26px,3.4vw,44px);color:#5c5955}
 .mq span{display:flex;align-items:center;gap:56px;white-space:nowrap}
@@ -83,18 +83,18 @@
 
 <section class="hero"><img src="img/m2-viola.jpg" alt="BMW M2 viola lucido in un salone"><div class="wrap">
   <h1 class="rv">Cambia colore.<br><span class="red">Proteggi tutto.</span></h1>
-  <div class="side rv d2"><p>Wrapping, PPF e rivestimenti su misura per auto, imbarcazioni e arredi. Posati a mano, bordo dopo bordo.</p><div class="hb" style="margin:0"><a class="btn" href="preventivo.html">Richiedi un preventivo <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="lavori.html">Lavori</a></div></div>
+  <div class="side rv d2"><p>Wrapping, PPF e rivestimenti su misura per auto, barche e arredi. Ogni bordo rifinito a mano.</p><div class="hb" style="margin:0"><a class="btn" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>Scrivici su WhatsApp</a><a class="btn ghost" href="preventivo.html">Preventivo in 1 minuto <span class="ar" aria-hidden="true">→</span></a></div></div>
 </div><div class="scroll-hint" aria-hidden="true"></div></section>
 
 <div class="mq" aria-hidden="true"><div><span><i>Lucido</i></span><span>Satinato</span><span><i>Opaco</i></span><span>PPF trasparente</span><span><i>Dechroming</i></span><span>Nautica</span><span><i>Arredo</i></span><span>Cambio colore</span><span><i>Lucido</i></span><span>Satinato</span><span><i>Opaco</i></span><span>PPF trasparente</span><span><i>Dechroming</i></span><span>Nautica</span><span><i>Arredo</i></span><span>Cambio colore</span></div></div>
 
 <section id="servizi"><div class="wrap">
-  <div class="head"><h2 class="rv">Cosa facciamo</h2><p class="lead rv d1">Quattro mestieri con lo stesso metodo: superficie preparata, pellicola giusta per l'uso, posa pulita fino all'ultimo bordo.</p></div>
+  <div class="head"><h2 class="rv">Quattro mestieri,<br>un solo standard.</h2><p class="lead rv d1">Superficie preparata, pellicola scelta per l'uso, posa pulita fino all'ultimo bordo. Che sia un'auto, uno yacht o una cucina.</p></div>
   <div class="svl"><a href="car-wrapping.html" data-img="img/rs3.jpg" class="rv"><img class="th" src="img/rs3.jpg" alt="" loading="lazy"><h3>Car wrapping</h3><p>Cambio colore totale o parziale, dettagli e dechroming.</p><span class="go" aria-hidden="true">→</span></a><a href="ppf.html" data-img="img/m2-door.jpg" class="rv"><img class="th" src="img/m2-door.jpg" alt="" loading="lazy"><h3>PPF</h3><p>La pellicola trasparente che protegge la vernice.</p><span class="go" aria-hidden="true">→</span></a><a href="nautica.html" data-img="img/yacht.jpg" class="rv"><img class="th" src="img/yacht.jpg" alt="" loading="lazy"><h3>Nautica</h3><p>Fiancate, scafi e dettagli di bordo.</p><span class="go" aria-hidden="true">→</span></a><a href="interni.html" data-img="img/cucina-dopo.jpg" class="rv"><img class="th" src="img/cucina-dopo.jpg" alt="" loading="lazy"><h3>Interni e arredo</h3><p>Cucine, mobili e superfici rinnovati senza sostituirli.</p><span class="go" aria-hidden="true">→</span></a></div>
 </div><img class="svl-float" alt="" aria-hidden="true"></section>
 
 <section class="alt"><div class="wrap">
-  <div class="head"><h2 class="rv">Lavori recenti</h2><a class="btn ghost rv d1" href="lavori.html">Tutta la galleria <span class="ar" aria-hidden="true">→</span></a></div>
+  <div class="head"><h2 class="rv">Lavori recenti</h2><a class="btn ghost rv d1" href="lavori.html">Vedi tutti i lavori <span class="ar" aria-hidden="true">→</span></a></div>
   <div class="mos"><a class="m1 mask" href="lavori.html"><img src="img/m2-viola.jpg" alt="BMW M2, Viola lucido" loading="lazy" style="object-position:50% 55%"><span><b>BMW M2</b>Viola lucido</span></a><a class="m2 mask" href="lavori.html"><img src="img/i8.jpg" alt="BMW i8, Nero satinato" loading="lazy" style="object-position:50% 55%"><span><b>BMW i8</b>Nero satinato</span></a><a class="m3 mask" href="lavori.html"><img src="img/ferrari-ppf.jpg" alt="Ferrari, PPF a umido" loading="lazy" style="object-position:50% 45%"><span><b>Ferrari</b>PPF a umido</span></a><a class="m4 mask" href="lavori.html"><img src="img/rs3.jpg" alt="Audi RS3, Verde opaco" loading="lazy" style="object-position:50% 45%"><span><b>Audi RS3</b>Verde opaco</span></a><a class="m5 mask" href="lavori.html"><img src="img/range.jpg" alt="Range Rover, Grigio opaco" loading="lazy" style="object-position:40% 50%"><span><b>Range Rover</b>Grigio opaco</span></a></div>
 </div></section>
 
@@ -102,7 +102,7 @@
   <figure class="mask"><img src="img/marmo.jpg" alt="Tavolo in marmo nero: a sinistra senza PPF, a destra con PPF lucido" loading="lazy"><span class="tg" style="left:16px">Senza PPF</span><span class="tg" style="right:16px">Con PPF lucido</span></figure>
   <div>
     <h2 class="rv">La protezione che non si vede.</h2>
-    <p class="lead rv d1">Il PPF è una pellicola trasparente che prende graffi leggeri, sassolini e agenti esterni al posto della superficie. Su auto, scafi e persino sul marmo.</p>
+    <p class="lead rv d1">Una pellicola trasparente che prende graffi, sassolini e agenti esterni al posto della vernice. Su auto, scafi e perfino sul marmo.</p>
     <a class="btn rv d2" href="ppf.html">Scopri il PPF <span class="ar" aria-hidden="true">→</span></a>
   </div>
 </div></section>
@@ -122,7 +122,7 @@
 </div></section>
 
 <section id="metodo"><div class="wrap">
-  <div class="head"><h2 class="rv">Come lavoriamo</h2><p class="lead rv d1">Un percorso chiaro, dalla prima foto alla consegna.</p></div>
+  <div class="head"><h2 class="rv">Dalla prima foto<br>alla consegna.</h2><p class="lead rv d1">Cinque passaggi, nessuna sorpresa: sai sempre cosa stiamo facendo e quando è pronta.</p></div>
   <ol class="steps">
     <li class="rv"><b>Sopralluogo</b><p>Guardiamo il veicolo o la superficie e capiamo cosa vuoi ottenere.</p></li>
     <li class="rv d1"><b>Scelta</b><p>Colore, finitura e tipo di pellicola, sui campioni dal vivo.</p></li>
@@ -132,18 +132,20 @@
   </ol>
 </div></section>
 <section class="cta"><div class="fold"></div><div class="wrap">
-  <div class="rv"><h2>Hai in mente un progetto?</h2><p>Mandaci due foto e un'idea: ti rispondiamo con una proposta e un preventivo su misura.</p></div>
-  <a class="btn white rv d1" href="preventivo.html">Richiedi un preventivo <span class="ar" aria-hidden="true">→</span></a>
+  <div class="rv"><h2>Mandaci una foto. Al resto pensiamo noi.</h2><p>Scrivici su WhatsApp con modello e due foto: ti rispondiamo con una proposta e un prezzo, senza impegno.</p></div>
+  <div class="cb rv d1"><a class="btn white" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>Scrivici su WhatsApp</a><a class="btn ghost light" href="tel:+393475941511">Chiama 347 594 1511</a><a class="tl" href="preventivo.html">Oppure compila il preventivo <span class="ar" aria-hidden="true">→</span></a></div>
 </div></section>
 </main>
+<div class="mbar"><a class="btn ghost" href="tel:+393475941511">Chiama</a><a class="btn" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>WhatsApp</a></div>
+<a class="wfab" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg><span>Scrivici su WhatsApp</span></a>
 <footer><div class="wrap">
   <div class="fgrid">
     <div><img src="img/logo.png" alt="Wrappiamo"><p>Wrapping, PPF e rivestimenti su misura per auto, imbarcazioni e arredi.</p></div>
     <div><b>Servizi</b><a href="car-wrapping.html">Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a></div>
     <div><b>Studio</b><a href="lavori.html">Lavori</a><a href="preventivo.html">Preventivo</a><a href="index.html#metodo">Come lavoriamo</a></div>
-    <div><b>Contatti</b><a href="https://wa.me/393330000000">+39 333 000 0000</a><a href="mailto:info@wrappiamo.it">info@wrappiamo.it</a><a href="https://instagram.com/wrappiamo">@wrappiamo</a><span>Su appuntamento</span></div>
+    <div><b>Contatti</b><a href="tel:+393475941511">+39 347 594 1511</a><a href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener">WhatsApp</a><span>Su appuntamento</span></div>
   </div>
-  <div class="fnote"><span>© 2026 Wrappiamo</span><span>Recapiti di esempio, da sostituire con quelli dello studio.</span></div>
+  <div class="fnote"><span>© 2026 Wrappiamo</span><span>Wrapping · PPF · Nautica · Arredo</span></div>
 </div></footer>
 <script src="assets/app.js"></script>
 </body>
