@@ -159,3 +159,18 @@ footer{padding:80px 0 40px;font-size:15px;color:var(--mute);border-top:1px solid
 .mlist a[aria-current]::after{bottom:-1px;width:18px;margin-left:-9px}
 @media(max-height:760px){.mlist small{display:none}.mlist b{font-size:clamp(24px,6.6vw,32px)}.mlist a{padding:4px 18px}.mfoot .btn{min-height:48px}}
 @media(max-height:600px){.mfoot .ig{display:none}}
+
+/* ===== rifiniture design ===== */
+/* grana leggera su tutto il sito, effetto "stampa" */
+body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* foto: stessa resa ovunque e angoli coerenti */
+.mos img,.svl .th,.split figure img,.it img,.pair img,.ppfh figure img,.cmpb img,.phero>img{filter:contrast(1.06) saturate(.92) brightness(.96)}
+.mos a,.split figure,.it,.pair figure,.cmp,.stage,.stagebox,.fins article,.lv article,#wiz,.ppfh figure,.cmpb{border-radius:6px;overflow:hidden}
+@media(max-width:1020px){.svl a{border-radius:6px}}
+.js img.fade{opacity:0;transition:opacity .9s var(--ease)}.js img.fade.ld{opacity:1}
+/* header che si nasconde scendendo e ricompare risalendo */
+.top{transition:background .35s,border-color .35s,transform .45s var(--ease)}
+.top.hide{transform:translateY(-100%)}
+/* firma gigante in fondo */
+.giant{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.03em;font-size:11.6vw;line-height:.82;text-align:center;color:transparent;-webkit-text-stroke:1px #ffffff24;margin:48px 0 -1.5vw;user-select:none;white-space:nowrap;overflow:hidden}
+footer{overflow:hidden;padding-bottom:0}

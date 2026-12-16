@@ -11,7 +11,15 @@ const ss = {
 
 /* ---------- header ---------- */
 const top = $('.top');
-const onScroll = () => top && top.classList.toggle('solid', scrollY > 40);
+let lastY = scrollY;
+const onScroll = () => {
+  if (!top) return;
+  const y = scrollY;
+  top.classList.toggle('solid', y > 40);
+  if (!root.classList.contains('menu-open')) top.classList.toggle('hide', y > 160 && y > lastY + 2);
+  if (y < lastY - 2 || y < 160) top.classList.remove('hide');
+  lastY = y;
+};
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 const burger = $('.burger');
@@ -21,6 +29,15 @@ if (burger) burger.addEventListener('click', () => {
   $('.menu').setAttribute('aria-hidden', !open);
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) burger.click() });
+
+/* ---------- foto che compaiono morbide ---------- */
+document.querySelectorAll('img:not(.mk):not(.svl-float)').forEach(im => {
+  if (im.closest('.top,.menu,#peel,.brand,footer')) return;
+  if (im.complete && im.naturalWidth) return;
+  im.classList.add('fade');
+  im.addEventListener('load', () => im.classList.add('ld'), { once: true });
+  im.addEventListener('error', () => im.classList.add('ld'), { once: true });
+});
 
 /* ---------- reveal ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => {
