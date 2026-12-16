@@ -352,6 +352,15 @@ if (tgt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const txt = tgt.textContent;
   tgt.innerHTML = `<span class="wr"><span class="base">${txt}</span><span class="film" aria-hidden="true">${txt}</span><span class="edge" aria-hidden="true"></span></span>`;
   const wr = tgt.firstChild;
+  const fitW = () => {
+    wr.style.width = '';
+    const r = document.createRange(); r.selectNodeContents(wr.querySelector('.base'));
+    const L = wr.getBoundingClientRect().left;
+    const R = Math.max(...[...r.getClientRects()].map(x => x.right));
+    if (R > L) wr.style.width = Math.ceil(R - L + 2) + 'px';
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitW);
+  addEventListener('resize', fitW); fitW();
   const tag = document.createElement('p'); tag.className = 'swt'; tag.setAttribute('aria-hidden', 'true'); tag.innerHTML = '<i></i><span>Pellicola: bianco ghiaccio</span>';
   tgt.closest('h1').after(tag);
   let k = 0;
@@ -375,5 +384,50 @@ if (tgt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   };
   const first = document.documentElement.classList.contains('peeling') ? 3200 : 1400;
   setTimeout(sweep, first);
+}
+}
+
+/* ---------- firma verticale nel footer ---------- */
+{
+const g = document.querySelector('.giant'), f = document.querySelector('footer'), grid = document.querySelector('.fgrid');
+if (g && f && grid) {
+  const fit = () => {
+    const first = grid.children[1] || grid;
+    const top = first.getBoundingClientRect().top - f.getBoundingClientRect().top;
+    const h = f.clientHeight - top - 20;
+    g.style.fontSize = '100px';
+    const len = g.getBoundingClientRect().height;
+    g.style.fontSize = Math.max(40, Math.min(260, 100 * h / len)).toFixed(1) + 'px';
+    g.style.bottom = '20px';
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  addEventListener('resize', fit);
+}
+}
+
+/* ---------- metodo: si accende un passo alla volta ---------- */
+{
+const lis = [...document.querySelectorAll('.steps li')];
+if (lis.length) {
+  let rq = 0;
+  const run = () => {
+    rq = 0;
+    const line = innerHeight * .62, vert = matchMedia('(max-width: 900px)').matches;
+    let prevF = 1;
+    lis.forEach((li, i) => {
+      const r = li.getBoundingClientRect();
+      li.classList.toggle('on', vert ? r.top < line : (r.top < line && prevF >= .98));
+      prevF = 0;
+      const n = lis[i + 1];
+      if (!n) return;
+      let f = 0;
+      if (vert) { const a = r.top + 23, b = n.getBoundingClientRect().top + 23; f = (line - a) / (b - a) }
+      else { f = (line - r.top) / (innerHeight * .12) - i * .55 }
+      f = Math.max(0, Math.min(1, f)); prevF = f;
+      li.style.setProperty('--f', f.toFixed(3));
+    });
+  };
+  addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(run) }, { passive: true });
+  addEventListener('resize', run); run();
 }
 }
