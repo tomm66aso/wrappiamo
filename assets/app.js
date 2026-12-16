@@ -43,7 +43,7 @@ document.querySelectorAll('img:not(.mk):not(.svl-float)').forEach(im => {
 document.querySelectorAll('h1.rv,h2.rv,.pn h2').forEach(h => {
   const parts = h.innerHTML.split(/<br\s*\/?>/i);
   h.innerHTML = parts.map(p => `<span class="ln"><span>${p}</span></span>`).join('');
-  h.classList.add('split', 'rv');
+  h.classList.add('lns', 'rv');
 });
 
 /* ---------- barra di avanzamento ---------- */
@@ -68,7 +68,7 @@ $$('.cmp').forEach(c => {
 
 /* ---------- peel (pellicola) ---------- */
 const peel = $('#peel');
-const film = peel && $('.film', peel), flap = peel && $('.flap', peel), mk = peel && $('.mk', peel);
+const film = peel && $('.film', peel), flap = peel && $('.flap', peel), mk = peel && $('.mk', peel), shd = peel && $('.shd', peel), curl = peel && $('.curl', peel);
 const half = (poly, f) => {
   const out = [];
   for (let i = 0; i < poly.length; i++) {
@@ -89,6 +89,10 @@ const draw = d => {
   film.style.clipPath = css(keep);
   film.style.background = `linear-gradient(135deg,#6d0710 ${pf}%,#be0e1f ${pf + 6}%)`;
   flap.style.clipPath = css(fl);
+  shd.style.clipPath = css(fl.map(p => [p[0] + 14, p[1] + 14]));
+  const band = 26, cu = half(half(R, p => p[0] + p[1] - d), p => d + band - p[0] - p[1]);
+  curl.style.clipPath = css(cu);
+  curl.style.background = `linear-gradient(135deg,#00000000 ${pf}%,#00000066 ${pf + 1.2}%,#00000000 ${pf + 3}%)`;
   flap.style.background = `linear-gradient(135deg,#ffffff ${pf}%,#dcd7d1 ${pf + (pf * .5)}%,#8f8983 ${Math.min(100, pf * 1.6)}%)`;
 };
 const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
@@ -102,10 +106,16 @@ const run = (from, to, ms, done) => {
   requestAnimationFrame(step);
 };
 if (peel && root.classList.contains('peeling')) {
+  const nav = ss.get('wp') === '1';
   ss.set('wp', ''); ss.set('wv', '1');
   draw(0);
-  setTimeout(() => { mk.style.opacity = 0 }, 260);
-  setTimeout(() => run(0, 1.02, 1450, () => root.classList.remove('peeling')), 380);
+  if (nav) {
+    setTimeout(() => run(0, 1.02, 1050, () => root.classList.remove('peeling')), 80);
+  } else {
+    requestAnimationFrame(() => requestAnimationFrame(() => mk.classList.add('on')));
+    setTimeout(() => mk.classList.add('off'), 950);
+    setTimeout(() => run(0, 1.02, 1500, () => root.classList.remove('peeling')), 1100);
+  }
 }
 addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('covering', 'peeling') });
 if (peel && !reduce) document.addEventListener('click', e => {
@@ -118,7 +128,7 @@ if (peel && !reduce) document.addEventListener('click', e => {
   e.preventDefault();
   root.classList.remove('menu-open');
   ss.set('wp', '1');
-  mk.style.opacity = 0;
+  mk.classList.remove('on', 'off');
   root.classList.add('covering');
   run(1.02, 0, 520, () => { location.href = a.href });
 });
