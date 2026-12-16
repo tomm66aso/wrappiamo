@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campionario — Wrappiamo</title>
+<meta name="claude:search" content="Campionario interattivo di uno studio di wrapping: decine di campioni di pellicola divisi per materiale (auto, PPF, arredo), stile (lucido, satinato, opaco, metallizzato, cangiante, cromato, carbonio, legno, pietra) e famiglia di colore. Toccando un campione lo si vede simulato su un'auto o su una cucina e si può chiederlo su WhatsApp. Fondo nero e rosso.">
+<meta name="description" content="Wrappiamo: car wrapping, PPF, rivestimenti per nautica e arredo.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>{const r=document.documentElement;r.classList.add('js');let p=false;const home=/(\/|index\.html)$/.test(location.pathname);try{p=sessionStorage.getItem('wp')==='1'||(home&&!sessionStorage.getItem('wv'))}catch(_){p=home}if(matchMedia('(prefers-reduced-motion: reduce)').matches)p=false;if(p)r.classList.add('peeling')}</script>
+<link rel="stylesheet" href="assets/style.css?v=2ea2db91">
+<style>
+.chead{padding:150px 0 30px}
+.chead .lead{margin-top:20px}
+.cwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;padding-bottom:clamp(80px,10vw,140px)}
+#preview{position:sticky;top:96px;scroll-margin-top:84px}
+.stagebox{background:radial-gradient(120% 90% at 50% 100%,#26262a 0,#121214 62%);padding:clamp(16px,3vw,36px);border-radius:4px}
+#scene{position:relative;aspect-ratio:1000/340;--mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201000%20340%22%3E%3Cdefs%3E%3Cmask%20id%3D%22a%22%3E%3Crect%20width%3D%221000%22%20height%3D%22340%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22250%22%20cy%3D%22270%22%20r%3D%2270%22/%3E%3Ccircle%20cx%3D%22772%22%20cy%3D%22270%22%20r%3D%2270%22/%3E%3C/mask%3E%3C/defs%3E%3Cpath%20d%3D%22M64%20252%20C60%20226%2074%20212%20112%20204%20L244%20184%20C298%20140%20360%20112%20442%20106%20C524%20100%20606%20108%20656%20132%20L748%20180%20C826%20186%20884%20198%20914%20220%20C930%20232%20934%20248%20930%20262%20L922%20276%20L64%20276%20Z%22%20mask%3D%22url%28%23a%29%22/%3E%3C/svg%3E")}
+#scene[data-m=casa]{aspect-ratio:1000/560;--mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201000%20560%22%3E%3Crect%20x%3D%22110%22%20y%3D%2240%22%20width%3D%22180%22%20height%3D%22210%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22296%22%20y%3D%2240%22%20width%3D%22180%22%20height%3D%22210%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22482%22%20y%3D%2240%22%20width%3D%22180%22%20height%3D%22210%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22668%22%20y%3D%2240%22%20width%3D%22222%22%20height%3D%22210%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22110%22%20y%3D%22344%22%20width%3D%22170%22%20height%3D%22186%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22286%22%20y%3D%22344%22%20width%3D%22170%22%20height%3D%22186%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22462%22%20y%3D%22344%22%20width%3D%22214%22%20height%3D%2258%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22462%22%20y%3D%22408%22%20width%3D%22214%22%20height%3D%2258%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22462%22%20y%3D%22472%22%20width%3D%22214%22%20height%3D%2258%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22682%22%20y%3D%22344%22%20width%3D%22208%22%20height%3D%22186%22%20rx%3D%223%22/%3E%3C/svg%3E")}
+#scene>*{position:absolute;inset:0;width:100%;height:100%}
+#paint,#shade{-webkit-mask:var(--mask) center/100% 100% no-repeat;mask:var(--mask) center/100% 100% no-repeat;transition:background .4s}
+#shade{transition:opacity .4s}
+#scene[data-sheen=gl] #shade{background:linear-gradient(180deg,#ffffff8c 0,#ffffff10 30%,#0000 55%,#00000070 100%),linear-gradient(100deg,#fff0 38%,#ffffff55 44%,#fff0 52%)}
+#scene[data-sheen=sa] #shade{background:linear-gradient(180deg,#ffffff33 0,#fff0 45%,#00000066 100%),linear-gradient(100deg,#fff0 30%,#ffffff1f 45%,#fff0 60%)}
+#scene[data-sheen=ma] #shade{background:linear-gradient(180deg,#ffffff10,#00000048)}
+#scene[data-m=casa][data-sheen=gl] #shade{background:linear-gradient(115deg,#fff0 30%,#ffffff55 38%,#fff0 46%),linear-gradient(180deg,#ffffff30,#0000 50%,#00000030)}
+#scene[data-m=casa][data-sheen=ma] #shade{background:linear-gradient(180deg,#ffffff0c,#0000001f)}
+#scene .kit{display:none}#scene[data-m=casa] .kit{display:block}#scene[data-m=casa] .car,#scene[data-m=casa] .shadow{display:none}
+.shadow{background:radial-gradient(50% 9% at 50% 88%,#000c,#0000)}
+.sinfo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 24px;margin-top:22px}
+.sinfo h2{font-size:clamp(26px,3vw,38px)}
+.sinfo p{color:var(--mute);font-size:15px;margin-top:6px}
+#sstyle{color:var(--red2);font-weight:600;font-size:14px;margin:0 0 6px}
+.ctl2 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:22px}
+.ctl2 .seg button{min-height:46px;border:0;border-radius:999px;background:none;color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.ctl2 .seg button[aria-pressed=true]{background:#fff;color:#111}
+.ctl2 h3{font:500 14px Inter,sans-serif;color:var(--mute);margin:0 0 10px;letter-spacing:0}
+#cstyles{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:20px;padding-bottom:2px}
+#cstyles::-webkit-scrollbar{display:none}
+#cstyles button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #ffffff30;background:none;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+#cstyles button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#cfams{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;align-items:center}
+#cfams button{width:34px;height:34px;border-radius:50%;border:2px solid #ffffff24;background:var(--fc);cursor:pointer;padding:0}
+#cfams button.all{width:auto;padding:0 14px;border-radius:999px;background:none;color:var(--ink);font:500 14px Inter,sans-serif;height:36px}
+#cfams button[aria-pressed=true]{outline:2px solid #fff;outline-offset:3px}
+#ccount{color:var(--mute);font-size:14px;margin-bottom:14px}
+#cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
+.cs{display:block;padding:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.ct{display:block;aspect-ratio:3/4;border-radius:10px;position:relative;box-shadow:0 12px 26px #0008,inset 0 0 0 1px #ffffff14;transition:transform .35s var(--ease)}
+.ct i{position:absolute;left:50%;top:10px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 3px #000c}
+.cs:hover .ct{transform:translateY(-4px) rotate(-1.5deg)}
+.cs[aria-pressed=true] .ct{outline:2px solid #fff;outline-offset:3px;transform:translateY(-4px)}
+.cs b{display:block;font-size:14px;font-weight:600;margin-top:10px;line-height:1.3}
+.cs small{color:var(--mute);font-size:13px}
+.cnote{color:var(--mute);font-size:13px;margin-top:22px}
+@media(max-width:900px){
+  .cwrap{grid-template-columns:1fr;gap:20px}
+  .chead{padding:116px 0 18px}
+  #preview{top:76px;z-index:10;background:var(--bg);margin:0 calc(-1*var(--g));padding:8px var(--g) 12px;border-bottom:1px solid var(--line)}
+  .stagebox{padding:10px 14px}
+  #scene[data-m=casa]{aspect-ratio:1000/430}
+  .sinfo{margin-top:10px;flex-wrap:nowrap}
+  .sinfo h2{font-size:22px}
+  .sinfo p#sdesc{display:none}
+  .sinfo .btn{min-height:46px;padding:0 16px;font-size:14px}
+  #cgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+}
+</style>
+</head>
+<body>
+<div id="peel" aria-hidden="true"><div class="film"></div><div class="flap"></div><img class="mk" src="img/mark.png" alt=""></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Wrappiamo, home"><img src="img/mark.png" alt="">WRAPPIAMO</a>
+  <nav aria-label="Principale"><a href="car-wrapping.html">Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a><a href="campionario.html" aria-current=page>Campionario</a><a href="lavori.html">Lavori</a></nav>
+  <a class="btn" href="preventivo.html">Preventivo</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</div></header>
+<div class="menu" id="menu" aria-hidden="true"><a href="index.html">Home</a><a href="car-wrapping.html">Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a><a href="campionario.html" aria-current=page>Campionario</a><a href="lavori.html">Lavori</a><a class="btn" href="preventivo.html">Richiedi un preventivo</a><a class="ig" href="https://www.instagram.com/wrappiamo/" target="_blank" rel="noopener">Instagram @wrappiamo</a></div>
+<main>
+
+<section class="chead"><div class="wrap">
+  <h1 class="rv" style="font-size:clamp(40px,6.4vw,92px)">Il campionario</h1>
+  <p class="lead rv d1">Scegli materiale, stile e colore, tocca un campione e guardalo applicato. Quando trovi quello giusto, chiedilo con un messaggio.</p>
+</div></section>
+<div class="wrap cwrap">
+  <div id="preview">
+    <div class="stagebox"><div id="scene" data-m="auto" data-sheen="gl"><svg class="under kit" viewBox="0 0 1000 560" aria-hidden="true">
+<rect width="1000" height="560" fill="#e9e6e0"/><rect y="530" width="1000" height="30" fill="#bdb8b0"/>
+<rect x="100" y="256" width="800" height="82" fill="#3b3c3f"/>
+<rect x="100" y="30" width="800" height="230" fill="#d9d5ce"/><rect x="100" y="334" width="800" height="200" fill="#d3cfc8"/>
+</svg><div class="shadow"></div><div id="paint"></div><div id="shade"></div><svg class="parts car" viewBox="0 0 1000 340" aria-hidden="true">
+<defs><linearGradient id="cgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6470"/><stop offset=".5" stop-color="#15181c"/><stop offset="1" stop-color="#07080a"/></linearGradient></defs>
+<path d="M294 186 C336 152 386 132 446 128 L560 128 C602 130 632 146 658 168 L676 188 Z" fill="url(#cgl)"/>
+<path d="M524 128 L532 188" stroke="#000" stroke-width="7"/>
+<path d="M478 192 L484 268 M658 190 L676 252" stroke="#000" stroke-opacity=".35" stroke-width="2" fill="none"/>
+<path d="M70 252 L926 252" stroke="#000" stroke-opacity=".2" stroke-width="2"/>
+<rect x="540" y="204" width="34" height="5" rx="2.5" fill="#000" opacity=".45"/>
+<path d="M872 206 L918 222 L914 232 L866 220 Z" fill="#e9eef2" opacity=".9"/>
+<path d="M66 214 L96 208 L98 220 L68 226 Z" fill="#c0111c"/>
+<g id="cw"><circle cx="250" cy="270" r="60" fill="#0c0c0d"/><circle cx="250" cy="270" r="44" fill="#1f2023" stroke="#3a3b3f" stroke-width="3"/><rect x="224" y="236" width="18" height="30" rx="5" fill="#c0111c"/><g stroke="#55565b" stroke-width="7" stroke-linecap="round"><path d="M250 270 L250 230"/><path d="M250 270 L288 258"/><path d="M250 270 L274 302"/><path d="M250 270 L226 302"/><path d="M250 270 L212 258"/></g><circle cx="250" cy="270" r="9" fill="#888"/></g>
+<use href="#cw" x="522"/></svg><svg class="parts kit" viewBox="0 0 1000 560" aria-hidden="true">
+<rect x="92" y="318" width="816" height="22" fill="#f2f0ec"/><rect x="92" y="338" width="816" height="4" fill="#00000022"/>
+<rect x="520" y="306" width="150" height="14" rx="3" fill="#222"/><g fill="#555"><circle cx="550" cy="313" r="5"/><circle cx="595" cy="313" r="5"/><circle cx="640" cy="313" r="5"/></g>
+<path d="M300 318 L300 296 Q300 286 312 286 L322 286" stroke="#9aa0a6" stroke-width="5" fill="none"/>
+<rect x="100" y="526" width="800" height="8" fill="#2a2b2e"/><rect x="172.0" y="236" width="56" height="4" rx="2" fill="#d8d8d8" opacity=".85"/><rect x="358.0" y="236" width="56" height="4" rx="2" fill="#d8d8d8" opacity=".85"/><rect x="544.0" y="236" width="56" height="4" rx="2" fill="#d8d8d8" opacity=".85"/><rect x="751.0" y="236" width="56" height="4" rx="2" fill="#d8d8d8" opacity=".85"/><rect x="167.0" y="356" width="56" height="4" rx="2" fill="#d8d8d8" opacity=".85"/><rect x="343.0" y="356" width="56" height="4" rx="2" fill="#d8d8d8" opacity=".85"/><rect x="541.0" y="356" width="56" height="4" rx="2" fill="#d8d8d8" opacity=".85"/><rect x="541.0" y="420" width="56" height="4" rx="2" fill="#d8d8d8" opacity=".85"/><rect x="541.0" y="484" width="56" height="4" rx="2" fill="#d8d8d8" opacity=".85"/><rect x="758.0" y="356" width="56" height="4" rx="2" fill="#d8d8d8" opacity=".85"/></svg></div></div>
+    <div class="sinfo"><div><p id="sstyle"></p><h2 id="sname"></h2><p id="sdesc"></p></div><a class="btn" id="swa" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>Lo voglio</a></div>
+  </div>
+  <div class="ctl2">
+    <div class="seg" id="cmat" role="group" aria-label="Materiale"><button type="button" data-m="auto" aria-pressed="true">Auto</button><button type="button" data-m="ppf" aria-pressed="false">PPF</button><button type="button" data-m="casa" aria-pressed="false">Arredo</button></div>
+    <div id="cstyles" role="group" aria-label="Stile"></div>
+    <h3>Colore</h3><div id="cfams" role="group" aria-label="Famiglia di colore"></div>
+    <p id="ccount"></p>
+    <div id="cgrid"></div>
+    <p class="cnote">Simulazione indicativa: colori e finiture reali si vedono sui campioni in studio, alla luce giusta.</p>
+  </div>
+</div>
+<section class="cta"><div class="fold"></div><div class="wrap">
+  <div class="rv"><h2>Hai trovato il tuo colore?</h2><p>Mandaci il nome del campione e il modello: ti diciamo tempi e prezzo.</p></div>
+  <div class="cb rv d1"><a class="btn white" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg>Scrivici su WhatsApp</a><a class="btn ghost light" href="tel:+393475941511">Chiama 347 594 1511</a><a class="tl" href="preventivo.html">Oppure compila il preventivo <span class="ar" aria-hidden="true">→</span></a></div>
+</div></section>
+</main>
+<a class="wfab" href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.4-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.8-3.3-3.9-3.5-.2-.2-1-1.3-1-2.5 0-1.1.5-1.6.6-1.9z" fill="currentColor"/></svg><span>Scrivici su WhatsApp</span></a>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><img src="img/logo.png" alt="Wrappiamo"><p>Wrapping, PPF e rivestimenti su misura per auto, imbarcazioni e arredi.</p></div>
+    <div><b>Servizi</b><a href="car-wrapping.html">Car wrapping</a><a href="ppf.html">PPF</a><a href="nautica.html">Nautica</a><a href="interni.html">Interni e arredo</a></div>
+    <div><b>Studio</b><a href="campionario.html">Campionario</a><a href="lavori.html">Lavori</a><a href="preventivo.html">Preventivo</a><a href="index.html#metodo">Come lavoriamo</a></div>
+    <div><b>Contatti</b><a href="tel:+393475941511">+39 347 594 1511</a><a href="https://wa.me/393475941511?text=Ciao%20Wrappiamo%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/wrappiamo/" target="_blank" rel="noopener">Instagram @wrappiamo</a><span>Su appuntamento</span></div>
+  </div>
+  <div class="fnote"><span>© 2026 Wrappiamo</span><span>Wrapping · PPF · Nautica · Arredo</span></div>
+</div></footer>
+<script src="assets/app.js?v=b89f235b"></script>
+<script src="assets/camp.js?v=7b57fbeb"></script>
+</body>
+</html>
