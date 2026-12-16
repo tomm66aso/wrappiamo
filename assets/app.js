@@ -294,3 +294,24 @@ if (tr) {
   requestAnimationFrame(() => { center(5); tr.scrollLeft = cards[5].offsetLeft - (tr.clientWidth - cards[5].offsetWidth) / 2; flow() });
 }
 }
+
+/* ---------- servizi: pannelli che si sovrappongono ---------- */
+{
+const pns = [...document.querySelectorAll('.pn')];
+if (pns.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let raf = 0;
+  const upd = () => {
+    raf = 0;
+    const vh = innerHeight;
+    pns.forEach((p, i) => {
+      const t = p.getBoundingClientRect().top;
+      p.style.setProperty('--p', Math.max(0, Math.min(1, 1 - t / vh)).toFixed(3));
+      const n = pns[i + 1];
+      const d = n ? Math.max(0, Math.min(1, 1 - n.getBoundingClientRect().top / vh)) * .65 : 0;
+      p.style.setProperty('--d', d.toFixed(3));
+    });
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd) }, { passive: true });
+  addEventListener('resize', upd); upd();
+}
+}
