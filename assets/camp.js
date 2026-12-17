@@ -78,7 +78,7 @@ const $ = s => document.querySelector(s);
 const grid = $('#cgrid'), styles = $('#cstyles'), fams = $('#cfams'), count = $('#ccount');
 const scene = $('#scene'), paint = $('#paint'), shade = $('#shade');
 const st = { m: 'auto', s: 'tutti', f: 'tutti', sel: null };
-const WA = '393475941511';
+const WA = '';
 const escape = t => String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 
 const pick = sw => {
@@ -91,7 +91,7 @@ const pick = sw => {
   $('#sstyle').textContent = SLAB[s] + ' · ' + MAT[st.m].t;
   $('#sdesc').textContent = ({ auto: 'Pellicola per cambio colore, totale o sui dettagli.', ppf: 'Protezione trasparente o colorata contro graffi e sassolini.', casa: 'Pellicola per ante, mobili, tavoli e superfici.' })[st.m];
   const msg = `Ciao Wrappiamo, mi interessa il campione "${n}" (${SLAB[s]}, ${MAT[st.m].t}). Potete darmi un preventivo?`;
-  $('#swa').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  $('#swa').href = '#';
   [...grid.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.n === n));
 };
 

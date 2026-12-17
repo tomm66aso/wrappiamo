@@ -1,5 +1,5 @@
 {
-const WA = '393475941511';
+const WA = '';
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -31,6 +31,9 @@ const ss = {
   get(k) { try { return sessionStorage.getItem(k) } catch (_) { return null } },
   set(k, v) { try { sessionStorage.setItem(k, v) } catch (_) {} }
 };
+
+/* ---------- link senza destinazione: non fanno nulla ---------- */
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#"]'); if (a) e.preventDefault() }, true);
 
 /* ---------- header ---------- */
 const top = $('.top');
@@ -278,7 +281,7 @@ if (wiz) {
       `Quando: ${$('#when').value}\n` +
       ($('#note').value.trim() ? `\n${$('#note').value.trim()}` : '');
     $('#sum').textContent = t;
-    $('#wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+    $('#wa').href = '#';
   };
   $('#wnext').addEventListener('click', () => { if (!ok()) return; if (n === steps.length - 2) summary(); go(n + 1, 1) });
   $('#wback').addEventListener('click', () => { err.textContent = ''; go(n - 1, 1) });

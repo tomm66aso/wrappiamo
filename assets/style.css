@@ -127,7 +127,7 @@ section{padding:clamp(96px,12vw,176px) 0}
 
 /* footer */
 footer{padding:80px 0 40px;font-size:15px;color:var(--mute);border-top:1px solid #ffffff10;text-align:center}
-.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;justify-items:center}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;justify-items:center;max-width:720px;margin:0 auto}
 .fgrid>:first-child{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;margin-bottom:12px}
 .fgrid>:first-child p{max-width:36ch}
 .fgrid img{width:130px;margin:0 auto 18px}
